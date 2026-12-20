@@ -1,6 +1,6 @@
 # HY-GUARD Field Tools | Pilot
 
-A separate static technician app. This pilot does not replace either live tool.
+[Open the public HY-GUARD Field Tools pilot](https://joehayman1-droid.github.io/HY-GUARD-FIELD-TOOLS/). This is the link to share with testers. The pilot does not replace either standalone tool.
 
 ## What is in the pilot
 
@@ -23,9 +23,9 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000`. Opening the files directly will not exercise service worker, clipboard, or reliable cross-page storage behavior.
 
-## Separate GitHub Pages deployment
+## GitHub Pages deployment
 
-Choose a **new** repository with no changes to the original repositories. Put these files at its root, then choose **Settings → Pages → Deploy from a branch → main / (root)** if the account supports the desired Pages visibility. GitHub Pages URLs are normally public even when the source repository is private, unless your organization has private Pages access control. Keep the pilot off public hosting until the intended visibility is confirmed. No customer data or secrets should go in the repo.
+The public pilot is hosted from `main` at the repository root. Use sample job details only. Do not commit customer data or secrets.
 
 Check the deployed URL and both subpaths. Confirm the offline ready label, then reopen the shell and each tool in airplane mode. Prior cache versions are scoped to this app; change the service worker cache key when core files change.
 

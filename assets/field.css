@@ -163,3 +163,10 @@ html[data-theme=dark],body[data-theme=dark]{
 .hg-export-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .hg-export-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--hg-ink);text-underline-offset:3px}
 @media print{.hg-export{display:none!important}}
+.hg-coming{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin:12px 0 0;padding:12px clamp(14px,2.2vw,22px);border:1px solid var(--hg-rule);border-radius:var(--hg-radius);background:var(--hg-layer);color:var(--hg-ink)}
+.hg-coming .hg-toolicon{width:42px;height:42px;background:var(--hg-white)}
+.hg-coming .hg-icon{width:24px;height:24px}
+.hg-coming h2{margin:2px 0;font:730 clamp(17px,2.5vw,21px)/1.2 var(--hg-font);letter-spacing:-.025em}
+.hg-coming p{margin:0;color:var(--hg-soft);font-size:14px}
+.hg-coming .hg-overline{font-size:11px}
+@media print{.hg-coming{display:none!important}}
