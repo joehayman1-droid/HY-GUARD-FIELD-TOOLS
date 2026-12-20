@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>HY-GUARD EXCLUSION® Field Tools</title><meta name="description" content="Measure, select, and document exclusion work in the field."><link rel="stylesheet" href="assets/field.css"><link rel="icon" href="assets/app-icon-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app-icon-192.png"><link rel="manifest" href="manifest.webmanifest"><script src="assets/job.js" defer></script><script src="assets/home.js" defer></script></head>
+<body class="hg-hub">
+<header class="hg-nav"><a class="hg-brand" href="./" aria-label="HY-GUARD EXCLUSION Field Tools home"><img class="hg-logo" src="assets/hyguard-logo.png" width="642" height="169" alt="HY-GUARD EXCLUSION® — A HY-C Company"></a><span class="hg-navtag">FIELD TOOLS <i> / </i> PILOT</span></header>
+<main class="hg-main">
+<section class="hg-intro"><p class="hg-kicker"><span></span> TECHNICIAN TOOLKIT</p><h1>Get the fit right.</h1><p>Select a tool, record what you measure and bring the right information back to the office.</p></section>
+<section aria-label="Select a field tool" class="hg-tools">
+<a class="hg-tool" href="tools/pest-blok/"><span class="hg-toolicon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M3 29h6l4-13h5l4 13h5l4-13h5l3 13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M4 34h34" stroke="currentColor" opacity=".4" stroke-width="2"/></svg></span><span class="hg-overline">01 / METAL PANELS</span><h2>Pest Blok</h2><p>Identify the panel and get strip or rib insert SKUs and pack counts.</p><span class="hg-cta">Open panel selector <span aria-hidden="true">→</span></span></a>
+<a class="hg-tool" href="tools/chimney-caps/"><span class="hg-toolicon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M5 15l5-7h22l5 7H5Zm6 1v12m20-12v12m-10-12v12M6 29h30v5H6z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></span><span class="hg-overline">02 / CHIMNEYS</span><h2>Chimney Caps</h2><p>Capture dimensions and check Draft King or Big Top catalog fit.</p><span class="hg-cta">Open cap selector <span aria-hidden="true">→</span></span></a>
+</section>
+<section class="hg-job" id="job" aria-labelledby="job-title"><img class="hg-print-logo" src="assets/hyguard-logo.png" width="642" height="169" alt="HY-GUARD EXCLUSION®">
+<div class="hg-jobhead"><div><span class="hg-overline">SHARED WORKSPACE</span><h2 id="job-title">Job Summary</h2></div><span id="item-count" class="hg-count">0 results</span></div>
+<p class="hg-note">Save results from either tool. Notes and photos stay in this browser until you clear them. Avoid storing private customer details on a shared device.</p>
+<label for="job-title-input">Job reference <span>(optional)</span></label><input id="job-title-input" maxlength="100" placeholder="e.g. North building, roof edge" autocomplete="off">
+<div id="job-results"></div>
+<label for="job-photo">Add a job photo</label><input id="job-photo" type="file" accept="image/*"><p class="hg-note" id="photo-note">Up to 4 photos. Print / Save PDF includes them.</p><div id="job-photos" class="hg-photos"></div>
+<div class="hg-actions"><button id="copy-job">Copy summary</button><button id="print-job" class="hg-secondary">Print / Save PDF</button><button id="clear-job" class="hg-quiet">Clear job</button></div><p id="job-status" class="hg-status" role="status" aria-live="polite"></p><textarea id="copy-fallback" hidden readonly aria-label="Job summary to copy"></textarea>
+</section>
+<footer class="hg-foot"><span>HY-GUARD EXCLUSION <b>·</b> FIELD TEST BUILD</span><span id="offline-status">Checking offline readiness…</span></footer>
+</main>
+</body></html>

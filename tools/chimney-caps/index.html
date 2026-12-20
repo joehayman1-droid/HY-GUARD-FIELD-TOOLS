@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>HY-GUARD EXCLUSION® Chimney Cap Selector</title>
+  
+  <style>
+
+:root{
+  --red:#c72321;--red-dk:#ab211f;--red-lt:rgba(226,41,39,.10);--red-ring:rgba(226,41,39,.22);
+  --navy:#262626;--navy-lt:#414141;
+  --bg:#f4f4f4;--bg2:#ededed;--surface:#ffffff;--surf2:#f9f9f9;
+  --border:rgba(38,38,38,.10);--border2:rgba(38,38,38,.18);
+  --text:#262626;--text2:#474747;--muted:#5a5a5a;
+  --ok:#15803d;--ok-bg:rgba(21,128,61,.10);--ok-bdr:rgba(21,128,61,.25);
+  --sh-sm:0 1px 4px rgba(0,0,0,.06),0 2px 10px rgba(0,0,0,.05);
+  --sh:0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.05);
+  --sh-lg:0 12px 40px rgba(0,0,0,.13),0 2px 8px rgba(0,0,0,.06);
+  --r:10px;--r-lg:16px;--max:1140px;
+  --font:'Montserrat',ui-sans-serif,system-ui,sans-serif;
+  --mono:'Source Code Pro',ui-monospace,monospace;
+}
+[data-theme="dark"]{
+  --bg:#131313;--bg2:#1b1b1b;--surface:#242424;--surf2:#2b2b2b;
+  --border:rgba(255,255,255,.09);--border2:rgba(255,255,255,.15);
+  --text:#eeeeee;--text2:#c7c7c7;--muted:#b1b1b1;
+  --sh-sm:0 1px 4px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.2);
+  --sh:0 4px 16px rgba(0,0,0,.35);--sh-lg:0 12px 40px rgba(0,0,0,.55);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);background:var(--bg);min-height:100vh;}
+
+/* ANNOUNCEMENT */
+.annoStrip{background:var(--navy);color:rgba(255,255,255,.70);text-align:center;font-size:11px;font-weight:600;letter-spacing:.3px;padding:6px 16px;}
+.annoStrip strong{color:#fff;}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:2px solid var(--red);box-shadow:var(--sh);}
+.topbarInner{max-width:var(--max);margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.logoBadge{height:34px;display:flex;align-items:center;flex-shrink:0;}
+.logoBadge img{height:34px;width:auto;object-fit:contain;display:block;}
+.brandDivider{width:1px;height:30px;background:var(--border2);flex-shrink:0;}
+.brandPrimary{font-weight:800;font-size:13px;color:var(--text);white-space:nowrap;line-height:1.1;}
+.brandSub{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--red);margin-top:2px;}
+.topActions{display:flex;align-items:center;gap:8px;}
+.tbBtn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--border2);background:transparent;color:var(--text2);border-radius:6px;padding:6px 11px;font-family:var(--font);font-weight:700;font-size:11px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.tbBtn:hover{border-color:var(--navy);color:var(--navy);background:var(--surf2);}
+.tbBtn:active{transform:translateY(1px);}
+.tbBtn svg{width:13px;height:13px;flex-shrink:0;}
+
+/* PAGE HEADER */
+.pageHeader{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-lt) 100%);color:#fff;padding:24px 20px 22px;}
+.pageHeaderInner{max-width:var(--max);margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.eyebrow{font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.50);margin-bottom:5px;}
+.pageHeaderInner h1{font-size:20px;font-weight:900;letter-spacing:-.2px;line-height:1.1;margin-bottom:5px;}
+.tagline{font-size:12px;color:rgba(255,255,255,.60);font-weight:500;}
+.headerBadges{display:flex;gap:7px;flex-wrap:wrap;align-items:flex-start;margin-top:2px;}
+.hBadge{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.75);border-radius:4px;padding:3px 9px;}
+.hBadge.red{background:var(--red);border-color:var(--red-dk);color:#fff;}
+
+/* TABS */
+.tabBar{background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--sh-sm);position:sticky;top:62px;z-index:50;}
+.tabBarInner{max-width:var(--max);margin:0 auto;padding:0 20px;display:flex;gap:0;}
+.tabBtn{display:flex;align-items:center;gap:8px;padding:0 22px;height:54px;border:none;background:transparent;font-family:var(--font);font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;white-space:nowrap;}
+.tabBtn:hover{color:var(--text);}
+.tabBtn.active{color:var(--red);border-bottom-color:var(--red);}
+.tabIcon{font-size:16px;}
+.tabNew{font-size:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:var(--ok);color:#fff;border-radius:4px;padding:2px 5px;margin-left:2px;}
+
+/* PRODUCT COMPARISON BANNER (on PestBlok tab) */
+.productBanner{
+  background:linear-gradient(135deg,rgba(38,38,38,.05),rgba(38,38,38,.02));
+  border:1px solid var(--border2);
+  border-radius:var(--r-lg);
+  padding:14px 18px;
+  margin-bottom:16px;
+  display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;
+}
+.productBannerItem{
+  flex:1;min-width:200px;
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  padding:12px 14px;
+  background:var(--surface);
+  cursor:pointer;
+  transition:border-color .15s,box-shadow .15s;
+}
+.productBannerItem:hover{border-color:var(--red);box-shadow:0 0 0 3px var(--red-ring);}
+.productBannerItem.active{border-color:var(--red);box-shadow:0 0 0 3px var(--red-ring);}
+.pbiTop{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.pbiIcon{font-size:20px;}
+.pbiName{font-weight:800;font-size:14px;}
+.pbiNew{font-size:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:var(--ok);color:#fff;border-radius:3px;padding:2px 5px;}
+.pbiDesc{font-size:11px;color:var(--muted);line-height:1.5;}
+.pbiDetail{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.pbiChip{font-size:9px;font-weight:700;background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;color:var(--text2);}
+
+/* WRAP */
+.wrap{max-width:var(--max);margin:0 auto;padding:20px 20px 130px;}
+.tabPanel{display:none;}
+.tabPanel.active{display:block;}
+
+/* STEPS BAR */
+.stepsBar{display:flex;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:11px 18px;margin-bottom:16px;box-shadow:var(--sh-sm);overflow-x:auto;gap:0;}
+.stepItem{display:flex;align-items:center;gap:7px;flex-shrink:0;}
+.stepItem+.stepItem{margin-left:5px;}
+.stepItem+.stepItem::before{content:'';display:block;width:28px;height:2px;background:var(--border2);margin-right:5px;flex-shrink:0;border-radius:1px;}
+.stepNum{width:22px;height:22px;border-radius:50%;background:var(--bg2);border:2px solid var(--border2);color:var(--muted);font-weight:800;font-size:10px;display:grid;place-items:center;flex-shrink:0;transition:all .2s;}
+.stepLabel{font-weight:700;font-size:11px;color:var(--muted);}
+.stepItem.active .stepNum{background:var(--red);border-color:var(--red-dk);color:#fff;box-shadow:0 0 0 3px var(--red-ring);}
+.stepItem.active .stepLabel{color:var(--text);}
+.stepItem.done .stepNum{background:var(--navy);border-color:var(--navy-lt);color:#fff;}
+.stepItem.done .stepLabel{color:var(--text2);}
+
+/* MAIN GRID */
+.mainGrid{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:920px){.mainGrid{grid-template-columns:1.65fr 1fr;align-items:start;}}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh);overflow:hidden;}
+.secHeader{padding:13px 18px 11px;border-bottom:1px solid var(--border);background:var(--surf2);}
+.secHeaderRow{display:flex;align-items:center;gap:9px;}
+.secBadge{background:var(--red);color:#fff;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:4px;padding:3px 7px;flex-shrink:0;}
+.secBadgeNavy{background:var(--navy);color:#fff;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:4px;padding:3px 7px;flex-shrink:0;}
+.secTitle{font-weight:800;font-size:15px;letter-spacing:-.1px;}
+.secSub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;}
+.secBody{padding:16px;}
+.secDivider{height:1px;background:var(--border);}
+
+/* PANEL GRID */
+.panelGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+@media(min-width:580px) and (max-width:919px){.panelGrid{grid-template-columns:repeat(4,1fr);}}
+.panelGrid.three-col{grid-template-columns:repeat(3,1fr);}
+@media(max-width:580px){.panelGrid.three-col{grid-template-columns:1fr 1fr;}}
+
+.panelCard{border:2px solid var(--border);border-radius:var(--r);overflow:hidden;background:#ffffff;cursor:pointer;position:relative;transition:transform .12s,box-shadow .15s,border-color .15s;}
+.panelCard:hover{transform:translateY(-2px);box-shadow:var(--sh);}
+.panelCard:active{transform:translateY(0);}
+.panelCard[data-selected="true"]{border-color:var(--red);box-shadow:0 0 0 3px var(--red-ring),var(--sh);}
+.checkMark{display:none;position:absolute;top:8px;left:8px;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:900;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3);}
+.panelCard[data-selected="true"] .checkMark{display:grid;}
+.panelThumb{width:100%;aspect-ratio:4/3;background:#ffffff;overflow:hidden;}
+.panelThumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease;position:absolute;top:0;left:0;}
+.panelCard:hover .panelThumb img{transform:scale(1.05);}
+.zoomBtn{position:absolute;top:8px;right:8px;z-index:2;width:28px;height:28px;border-radius:6px;border:1px solid var(--border2);background:rgba(255,255,255,.90);display:grid;place-items:center;cursor:pointer;transition:background .12s;}
+[data-theme="dark"] .zoomBtn{background:rgba(28,34,53,.90);}
+.zoomBtn:hover{background:#fff;}
+.zoomBtn svg{width:14px;height:14px;}
+.panelMeta{padding:8px 10px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:5px;}
+.panelName{font-weight:800;font-size:12px;line-height:1.2;}
+.panelHint{font-size:9px;color:var(--muted);margin-top:2px;}
+.panelTag{font-family:var(--mono);font-size:8px;color:var(--muted);background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:2px 5px;white-space:nowrap;flex-shrink:0;}
+
+/* EDGE BUTTONS */
+.edgeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(max-width:460px){.edgeGrid{grid-template-columns:1fr;}}
+.edgeBtn{border:2px solid var(--border2);background:var(--surf2);border-radius:var(--r);padding:16px 10px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;transition:all .15s;font-family:var(--font);min-height:80px;justify-content:center;}
+.edgeBtn:hover{background:var(--bg2);border-color:var(--navy);}
+.edgeBtn[data-selected="true"]{border-color:var(--red);background:var(--red-lt);box-shadow:0 0 0 3px var(--red-ring);}
+.edgeBtnIcon{font-size:22px;}
+.edgeBtnLabel{font-weight:800;font-size:14px;}
+.edgeBtnSub{font-size:10px;color:var(--muted);font-weight:600;}
+
+/* SS TOAST */
+.ssToast{display:none;align-items:center;gap:8px;background:rgba(226,41,39,.08);border:1px solid rgba(226,41,39,.25);border-radius:var(--r);padding:9px 12px;margin-top:10px;font-size:11px;color:var(--red);font-weight:600;}
+.ssToast.show{display:flex;}
+.ssToast svg{width:14px;height:14px;flex-shrink:0;}
+
+/* RIB BLOK COUNTER SECTION */
+.ribCounter{
+  display:flex;flex-direction:column;gap:16px;
+  padding:20px;
+  background:var(--surf2);
+  border-radius:var(--r-lg);
+  border:2px solid rgba(226,41,39,.25);
+  box-shadow:var(--sh);
+}
+.ribCounterTitle{
+  font-weight:800;font-size:15px;
+  display:flex;align-items:center;gap:10px;
+}
+.ribCounterSub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.6;}
+
+/* Big rib counter input */
+.ribCountRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.ribCountInput{
+  width:120px;
+  border:2px solid var(--border2);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:var(--r);
+  padding:12px 16px;
+  font-family:var(--font);
+  font-weight:900;
+  font-size:32px;
+  outline:none;
+  text-align:center;
+  transition:border-color .15s,box-shadow .15s;
+}
+.ribCountInput:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-ring);}
+.ribCountInput::placeholder{font-size:18px;font-weight:500;color:var(--muted);}
+.ribCountHint{font-size:11px;color:var(--muted);line-height:1.6;}
+
+/* Waste toggle (shared) */
+.toggleRow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.toggleGroup{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:9px 12px;flex-wrap:wrap;}
+.toggleLabel{font-weight:700;font-size:11px;}
+.toggleSub{font-size:9px;color:var(--muted);}
+.switch{width:36px;height:19px;border-radius:999px;background:var(--bg2);border:1.5px solid var(--border2);position:relative;cursor:pointer;flex-shrink:0;transition:background .18s,border-color .18s;}
+.switch[data-on="true"]{background:var(--red);border-color:var(--red-dk);}
+.knob{width:13px;height:13px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.25);}
+.switch[data-on="true"] .knob{left:19px;}
+.wastePctField{display:flex;align-items:center;gap:7px;}
+.wastePctField label{font-weight:700;font-size:11px;white-space:nowrap;}
+.numInput{width:64px;border:1.5px solid var(--border2);background:var(--surface);color:var(--text);border-radius:6px;padding:5px 8px;font-family:var(--font);font-weight:700;font-size:13px;outline:none;text-align:center;transition:border-color .15s,box-shadow .15s;}
+.numInput:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-ring);}
+
+/* Result box */
+.resultBox{border:2px solid rgba(226,41,39,.28);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);box-shadow:var(--sh);}
+.resultHeader{background:linear-gradient(135deg,rgba(226,41,39,.09),rgba(226,41,39,.03));border-bottom:1px solid rgba(226,41,39,.14);padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.resultKicker{font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:2px;}
+.resultDesc{font-size:11px;color:var(--muted);}
+.resultBtns{display:flex;gap:7px;flex-wrap:wrap;}
+.btnRed{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;border:none;border-radius:6px;padding:7px 12px;font-family:var(--font);font-weight:700;font-size:11px;cursor:pointer;transition:background .15s;white-space:nowrap;}
+.btnRed:hover{background:var(--red-dk);}
+.btnRed:active{transform:translateY(1px);}
+.btnRed svg{width:13px;height:13px;flex-shrink:0;}
+.btnRed:disabled{opacity:.40;cursor:not-allowed;}
+.btnOutline{display:inline-flex;align-items:center;gap:5px;background:transparent;color:var(--text2);border:1.5px solid var(--border2);border-radius:6px;padding:6px 11px;font-family:var(--font);font-weight:700;font-size:11px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.btnOutline:hover{border-color:var(--navy);color:var(--navy);}
+.btnOutline:active{transform:translateY(1px);}
+.btnOutline svg{width:13px;height:13px;flex-shrink:0;}
+.btnOutline:disabled{opacity:.40;cursor:not-allowed;}
+.resultLines{padding:13px 15px;min-height:52px;}
+.emptyState{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:500;padding:4px 0;}
+.emptyState svg{width:17px;height:17px;opacity:.40;flex-shrink:0;}
+.lineRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--border);}
+.lineRow:first-child{border-top:none;padding-top:0;}
+.lineEdgeLabel{font-size:8px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.lineSku{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--text);letter-spacing:.5px;}
+.lineMeta{font-size:10px;color:var(--muted);margin-top:2px;}
+.packBadge{display:inline-flex;align-items:baseline;gap:4px;background:var(--ok-bg);border:1px solid var(--ok-bdr);color:var(--ok);border-radius:6px;padding:6px 11px;white-space:nowrap;flex-shrink:0;}
+.packNum{font-size:19px;font-weight:900;line-height:1;}
+.packSub{font-size:9px;font-weight:700;}
+.feetLink{display:inline-flex;align-items:center;gap:5px;background:var(--bg2);border:1.5px dashed var(--border2);color:var(--muted);border-radius:6px;padding:6px 11px;font-size:10px;font-weight:700;cursor:pointer;text-decoration:none;flex-shrink:0;transition:border-color .15s,color .15s;}
+.feetLink:hover{border-color:var(--red);color:var(--red);}
+
+/* PestBlok calc */
+.calcSection{border-top:1px solid var(--border);padding:15px;background:var(--surf2);}
+.calcTitle{font-weight:800;font-size:13px;margin-bottom:2px;}
+.calcSub{font-size:10px;color:var(--muted);margin-bottom:13px;line-height:1.5;}
+.feetGrid{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:11px;}
+@media(min-width:480px){.feetGrid{grid-template-columns:1fr 1fr;}}
+.feetField{display:flex;flex-direction:column;gap:4px;}
+.feetLabel{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+.feetInput{border:1.5px solid var(--border2);background:var(--surface);color:var(--text);border-radius:6px;padding:9px 12px;font-family:var(--font);font-weight:800;font-size:19px;outline:none;width:100%;transition:border-color .15s,box-shadow .15s;}
+.feetInput:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-ring);}
+.feetInput::placeholder{color:var(--muted);font-size:12px;font-weight:500;}
+.feetHint{font-size:9px;color:var(--muted);}
+.calcNote{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:8px 12px;font-size:10px;color:var(--muted);line-height:1.6;margin-top:10px;}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:13px;}
+.sideCard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh);overflow:hidden;}
+.sideCardHead{background:var(--surf2);border-bottom:1px solid var(--border);padding:10px 15px;font-weight:800;font-size:12px;display:flex;align-items:center;gap:7px;}
+.headIcon{width:20px;height:20px;background:var(--red-lt);border:1px solid rgba(226,41,39,.2);border-radius:4px;display:grid;place-items:center;font-size:10px;flex-shrink:0;}
+.sideCardBody{padding:12px 15px;}
+.ruleItem{display:flex;gap:9px;padding:8px 0;border-top:1px solid var(--border);}
+.ruleItem:first-child{border-top:none;padding-top:0;}
+.ruleTitle{font-weight:700;font-size:11px;margin-bottom:2px;}
+.ruleText{font-size:10px;color:var(--muted);line-height:1.5;}
+.skuTable{width:100%;border-collapse:collapse;font-size:10px;}
+.skuTable th{text-align:left;font-weight:800;color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.6px;padding:5px 7px;border-bottom:2px solid var(--border2);}
+.skuTable td{padding:6px 7px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.skuTable tr:last-child td{border-bottom:none;}
+.monoCell{font-family:var(--mono);font-size:9px;color:var(--text2);}
+.rowHead{font-weight:700;color:var(--text);font-size:11px;}
+.rowSub{font-size:8px;color:var(--muted);}
+
+/* ACCORDION */
+.accordion{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh);overflow:hidden;}
+.accordionHead{background:var(--surf2);border-bottom:1px solid var(--border);padding:10px 15px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:12px;user-select:none;}
+.accordion[data-open="false"] .accordionHead{border-bottom:none;}
+.chevron{font-size:11px;color:var(--muted);transition:transform .2s;}
+.accordion[data-open="true"] .chevron{transform:rotate(180deg);}
+.accordionBody{display:none;padding:13px 15px;}
+.accordion[data-open="true"] .accordionBody{display:block;}
+.identifyGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.identifyItem{border:1px solid var(--border);border-radius:var(--r);padding:9px;background:var(--surf2);}
+.identifyName{font-weight:800;font-size:11px;margin-bottom:4px;}
+.identifyStats{display:flex;gap:3px;flex-wrap:wrap;}
+.identifyStat{font-family:var(--mono);font-size:8px;background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:2px 4px;color:var(--text2);}
+.identifyNote{font-size:9px;color:var(--muted);margin-top:4px;}
+
+/* STICKY BAR */
+.stickyBar{position:fixed;bottom:0;left:0;right:0;z-index:70;background:var(--navy);border-top:2px solid var(--red);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 20px rgba(0,0,0,.25);}
+.stickyBar.show{display:flex;}
+.stickyBarLeft{display:flex;align-items:center;gap:10px;min-width:0;flex:1;}
+.stickyProduct{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.50);margin-bottom:2px;}
+.stickySku{font-family:var(--mono);font-weight:700;font-size:14px;color:#fff;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stickyMeta{font-size:9px;color:rgba(255,255,255,.50);margin-top:1px;}
+.stickyBadge{flex-shrink:0;text-align:right;}
+.stickyBadgeNum{font-size:20px;font-weight:900;color:#fff;line-height:1;}
+.stickyBadgeLabel{font-size:8px;font-weight:700;color:rgba(255,255,255,.50);text-transform:uppercase;letter-spacing:.5px;}
+.stickyBarBtns{display:flex;gap:7px;flex-shrink:0;}
+.stickyBtn{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.20);border-radius:6px;padding:7px 11px;font-family:var(--font);font-weight:700;font-size:11px;cursor:pointer;transition:background .15s;white-space:nowrap;}
+.stickyBtn:hover{background:rgba(255,255,255,.22);}
+.stickyBtn.primary{background:var(--red);border-color:var(--red-dk);}
+.stickyBtn.primary:hover{background:var(--red-dk);}
+.stickyBtn svg{width:12px;height:12px;}
+
+/* MODAL */
+.modal{position:fixed;inset:0;display:none;z-index:100;}
+.modal[data-open="true"]{display:block;}
+.modalBackdrop{position:absolute;inset:0;background:rgba(10,15,30,.82);backdrop-filter:blur(4px);}
+.modalPanel{position:absolute;inset:20px;max-width:900px;margin:0 auto;background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:var(--sh-lg);overflow:hidden;display:flex;flex-direction:column;}
+.modalTop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;border-bottom:2px solid var(--red);background:var(--surf2);}
+.modalTopTitle{font-weight:800;font-size:14px;}
+.modalBody{overflow:auto;-webkit-overflow-scrolling:touch;}
+.modalBody img{width:100%;height:auto;display:block;}
+
+/* FOOTER */
+.siteFooter{background:var(--navy);color:rgba(255,255,255,.50);text-align:center;font-size:10px;font-weight:500;padding:16px 20px;letter-spacing:.3px;}
+.siteFooter a{color:rgba(255,255,255,.70);text-decoration:none;}
+.siteFooter a:hover{color:#fff;}
+
+/* UTILS */
+.hide{display:none!important;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--red-ring);}70%{box-shadow:0 0 0 8px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
+.pulse{animation:pulse .4s ease-out;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.fadeIn{animation:fadeIn .2s ease-out;}
+
+.pdfModal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(10,15,30,.78);backdrop-filter:blur(6px);}
+.pdfModal.show{display:flex;}
+.pdfSheet{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-lg);width:min(500px,94vw);display:flex;flex-direction:column;overflow:hidden;}
+.pdfSheetTop{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:2px solid var(--red);background:var(--surf2);}
+.pdfSheetTitle{font-weight:900;font-size:15px;}
+.pdfSheetMsg{padding:12px 18px;font-size:12px;color:var(--muted);text-align:center;}
+.pdfSheetActions{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--border);background:var(--surf2);}
+
+[data-theme="dark"] .tbBtn{border-color:rgba(255,255,255,.30);color:#eeeeee;}
+
+/* ── Mobile topbar ─────────────────────────────────── */
+@media(max-width:600px){
+  .annoStrip{font-size:10px;padding:5px 10px;}
+  .topbarInner{height:52px;padding:0 12px;gap:8px;}
+  .brandDivider,.brandPrimary,.brandSub{display:none;}
+  .logoBadge img{height:28px;width:auto;}
+  .topActions{gap:4px;}
+  .tbBtn{padding:5px 7px;font-size:10px;gap:3px;}
+  .tbBtnTxt{display:none;}
+  .tbBtn svg{width:15px;height:15px;}
+}
+@media(max-width:380px){
+  .topbarInner{padding:0 8px;gap:4px;}
+  .tbBtn{padding:4px 6px;}
+}
+
+.ribCountInput::placeholder{color:var(--border2);}
+
+.wizWrap{max-width:700px;margin:0 auto;padding:20px 16px 120px;}
+.wizPips{display:flex;gap:4px;margin-bottom:2px;}
+@media(min-width:700px){
+  .wizWrap{padding:28px 24px 120px;}
+  .selBtn{padding:18px;}
+  .bigInput{font-size:28px;}
+  .stickyResultInner{max-width:700px;}
+}
+.wizPip{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);}
+.wizPip.done{background:#22c55e;}
+.wizPip.active{background:var(--red);}
+.wizStepTxt{font-size:10px;color:rgba(255,255,255,.40);text-align:right;padding-bottom:8px;}
+.wizScreen{display:none;}
+.wizScreen.active{display:block;}
+.wizQ{font-size:20px;font-weight:900;color:var(--text);margin-bottom:4px;line-height:1.25;}
+.wizSub{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.5;}
+.selBtn{display:flex;align-items:center;gap:14px;width:100%;padding:16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--r);margin-bottom:10px;cursor:pointer;text-align:left;transition:border-color .12s,background .12s;font-family:var(--font);}
+.selBtn:hover{border-color:var(--border2);}
+.selBtn.selected{border-color:var(--red);background:rgba(226,41,39,.04);}
+.selBtnIcon{width:48px;height:48px;background:var(--surf2);border:1.5px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.selBtnMain{font-size:14px;font-weight:800;color:var(--text);}
+.selBtnHint{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3;}
+.tipBox{display:flex;gap:10px;background:rgba(245,158,11,.08);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:14px;}
+.tipIcon{font-size:15px;flex-shrink:0;margin-top:1px;}
+.tipTxt{font-size:12px;color:var(--text2);line-height:1.5;}
+.tipTxt b{color:var(--text);}
+.infoBox{display:flex;gap:10px;background:rgba(59,130,246,.06);border-left:3px solid #3b82f6;border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:14px;}
+.infoTxt{font-size:12px;color:var(--text2);line-height:1.5;}
+.infoTxt b{color:var(--text);}
+.diagramCard{background:var(--surf2);border:1.5px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:14px;text-align:center;}
+.inputPair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.inputSingle{margin-bottom:10px;}
+.inputLbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:6px;display:block;text-align:center;}
+.bigInput{width:100%;padding:14px 8px;font-size:26px;font-weight:900;border:2px solid var(--border2);background:var(--surface);color:var(--text);border-radius:var(--r);font-family:var(--font);text-align:center;outline:none;transition:border-color .15s;}
+.bigInput:focus{border-color:var(--red);}
+.bigInput::placeholder{color:var(--border);font-weight:600;font-size:20px;}
+.inputNote{font-size:11px;color:var(--muted);text-align:center;margin-top:6px;}
+.mathCard{background:var(--surf2);border:1.5px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;}
+.mathTitle{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:10px;}
+.mathRow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:6px 0;}
+.mathRow+.mathRow{border-top:1px dashed var(--border);}
+.mathLbl{font-size:12px;color:var(--muted);}
+.mathFormula{font-size:10px;color:var(--border2);font-family:var(--mono);margin-top:2px;}
+.mathVal{font-size:15px;font-weight:900;color:var(--text);font-family:var(--mono);white-space:nowrap;}
+.mathVal.computed{color:var(--red);}
+.mathVal.green{color:#16a34a;}
+.finishGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.finishGrid.three{grid-template-columns:1fr 1fr 1fr;}
+.finishCard{padding:14px 10px;border:2px solid var(--border);border-radius:var(--r);background:var(--surface);text-align:center;cursor:pointer;transition:border-color .12s;}
+.finishCard:hover{border-color:var(--border2);}
+.finishCard.selected{border-color:var(--red);}
+.finishDot{width:28px;height:28px;border-radius:50%;margin:0 auto 8px;border:1.5px solid var(--border2);}
+.finishName{font-size:12px;font-weight:800;color:var(--text);}
+.toggleRow{display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--surf2);border:1.5px solid var(--border);border-radius:var(--r);margin-bottom:10px;}
+.toggleChk{width:20px;height:20px;flex-shrink:0;margin-top:1px;cursor:pointer;}
+.toggleMain{font-size:13px;font-weight:800;color:var(--text);}
+.toggleSub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;}
+.badge{display:inline-block;background:rgba(59,130,246,.12);color:#1d4ed8;font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;}
+[data-theme="dark"] .badge{color:#93c5fd;}
+.btnRed{width:100%;padding:15px;background:var(--red);color:#fff;border:none;border-radius:var(--r);font-family:var(--font);font-weight:900;font-size:15px;cursor:pointer;transition:opacity .12s;margin-bottom:8px;}
+.btnRed:hover{opacity:.9;}
+.btnBack{width:100%;padding:11px;background:transparent;color:var(--muted);border:none;font-family:var(--font);font-size:13px;cursor:pointer;text-align:center;}
+.stickyResult{position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--navy);box-shadow:0 -4px 20px rgba(0,0,0,.25);}
+.stickyResultInner{max-width:700px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.stickyLabel{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.45);margin-bottom:3px;}
+.skuDisplay{font-family:var(--mono);font-size:20px;font-weight:800;color:#fff;letter-spacing:1px;}
+.skuDisplay.empty{color:rgba(255,255,255,.25);font-size:13px;font-weight:600;font-family:var(--font);}
+.copySkuBtn{background:var(--red);color:#fff;border:none;border-radius:8px;font-family:var(--font);font-weight:800;font-size:13px;padding:10px 18px;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.copySkuBtn:disabled{opacity:.35;cursor:not-allowed;}
+.successBanner{background:#dcfce7;border-bottom:1.5px solid #bbf7d0;padding:12px 16px;display:flex;align-items:center;gap:10px;margin:-20px -16px 16px;border-radius:var(--r) var(--r) 0 0;}
+[data-theme="dark"] .successBanner{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.25);}
+.successBanner.warn{background:#fefce8;border-color:#fde68a;}
+[data-theme="dark"] .successBanner.warn{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.25);}
+.successIcon{width:22px;height:22px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0;}
+.successIcon.warn{background:#f59e0b;}
+.successTxt{font-size:12px;color:#15803d;font-weight:700;line-height:1.4;}
+[data-theme="dark"] .successTxt{color:#86efac;}
+.successTxt.warn{color:#92400e;}
+[data-theme="dark"] .successTxt.warn{color:#fcd34d;}
+.resultGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.statCard{padding:12px;background:var(--surf2);border:1.5px solid var(--border);border-radius:var(--r);}
+.statLbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px;}
+.statVal{font-size:14px;font-weight:900;color:var(--text);}
+.statVal.ok{color:#16a34a;}
+.statVal.warn{color:#d97706;}
+.statVal.mono{font-family:var(--mono);font-size:16px;}
+.trainingCard{background:rgba(226,41,39,.05);border:1.5px solid rgba(226,41,39,.2);border-radius:var(--r);padding:12px;margin-bottom:10px;display:flex;gap:10px;}
+.trainingTxt{font-size:12px;color:var(--text2);line-height:1.5;}
+.trainingTxt b{color:var(--text);}
+.warnCard{background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.35);border-radius:var(--r);padding:12px;margin-bottom:10px;display:flex;gap:10px;}
+.warnTxt{font-size:12px;color:var(--text2);line-height:1.5;}
+.warnTxt b{color:var(--text);}
+.customCard{background:rgba(239,68,68,.06);border:1.5px solid rgba(239,68,68,.3);border-radius:var(--r);padding:14px;margin-bottom:12px;}
+.customTitle{font-size:14px;font-weight:900;color:var(--text);margin-bottom:6px;}
+.customTxt{font-size:12px;color:var(--text2);line-height:1.5;}
+.skuBlock{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.skuLine{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--surf2);}
+.skuLeft{min-width:0;}
+.skuTitle2{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px;}
+.skuValue2{font-family:var(--mono);font-size:18px;font-weight:900;color:var(--text);}
+.skuCopy{padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:var(--font);font-weight:800;font-size:12px;cursor:pointer;flex-shrink:0;}
+.btnOutline{width:100%;padding:13px;background:var(--surf2);color:var(--text);border:1.5px solid var(--border2);border-radius:var(--r);font-family:var(--font);font-weight:800;font-size:13px;cursor:pointer;margin-bottom:8px;}
+.jobField{width:100%;padding:10px 12px;border:1.5px solid var(--border2);background:var(--surface);color:var(--text);border-radius:8px;font-family:var(--font);font-size:13px;outline:none;}
+@media(max-width:600px){
+  .annoStrip{font-size:10px;padding:5px 10px;}
+  .topbarInner{height:52px;padding:0 12px;gap:8px;}
+  .brandDivider,.brandPrimary,.brandSub{display:none;}
+  .tbBtn{padding:5px 7px;}
+  .tbBtnTxt{display:none;}
+  .tbBtn svg{width:15px;height:15px;}
+  .wizQ{font-size:18px;}
+}
+[data-theme="dark"] .tbBtn{border-color:rgba(255,255,255,.30);color:#eeeeee;}
+  </style>
+<link rel="stylesheet" href="../../assets/field.css">
+<link rel="icon" href="../../assets/app-icon-192.png" type="image/png"><link rel="apple-touch-icon" href="../../assets/app-icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+</head>
+<body data-theme="light" data-hg-tool="chimney">
+<header class="hg-nav hg-toolnav"><a class="hg-brand" href="../../"><img class="hg-logo" src="../../assets/hyguard-logo.png" width="642" height="169" alt="HY-GUARD EXCLUSION® — A HY-C Company"></a><nav aria-label="Field Tools navigation"><a href="../../">All tools</a><a href="../../#job">Job Summary</a></nav></header>
+
+<div class="annoStrip">HY-C® Company &nbsp;·&nbsp; Made in the USA &nbsp;·&nbsp; Questions? Call <strong>800-325-7076</strong></div>
+
+<div class="topbar">
+  <div class="topbarInner">
+    <div class="brand">
+      <div class="logoBadge"><img src="../../assets/hyguard-logo.png" alt="HY-GUARD EXCLUSION logo" style="height:32px;width:auto;"/></div>
+      <div class="brandDivider"></div>
+      <div>
+        <div class="brandPrimary">Chimney Cap Selector</div>
+        <div class="brandSub">HY-GUARD EXCLUSION®</div>
+      </div>
+    </div>
+    <div class="topActions">
+      <button class="tbBtn" id="printBtn" type="button" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span class="tbBtnTxt"> Print</span>
+      </button>
+      <button class="tbBtn" id="themeBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span class="tbBtnTxt" id="themeTxt"> Light</span>
+      </button>
+      <button class="tbBtn" id="resetBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+        <span class="tbBtnTxt"> Reset</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--navy);padding:16px 20px 0;">
+  <div style="max-width:700px;margin:0 auto;">
+    <div style="font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px;">Nuisance Wildlife Control Tool</div>
+    <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:4px;">Chimney Cap Selector</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:14px;">Draft King® Single Flue &amp; Multi-Flue Crown Mount &nbsp;·&nbsp; Exact SKU instantly</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <div style="background:var(--red);color:#fff;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:4px;padding:3px 8px;">Draft King® Series</div>
+      <div style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.80);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:4px;padding:3px 8px;">Works Offline</div>
+      <div style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.80);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:4px;padding:3px 8px;">Made in USA</div>
+    </div>
+    <div class="wizPips" id="progressPips"></div>
+    <div class="wizStepTxt" id="progressTxt"></div>
+  </div>
+</div>
+
+<div class="wizWrap">
+
+  <div class="wizScreen active" id="screen-0">
+    <div class="wizQ">What type of chimney cap?</div>
+    <div class="wizSub">Select the cap family that matches this job</div>
+    <div class="tipBox"><div class="tipIcon">&#128161;</div><div class="tipTxt"><b>New tech tip:</b> Single flue = one tile sticking up above the crown. Big Top = crown-mounted cap that can cover more than one flue. Confirm system type and manufacturer restrictions before sizing.</div></div>
+    <div class="selBtn selected" id="btn-dk" onclick="selectFamily('dk')"><div class="selBtnIcon">&#127968;</div><div><div class="selBtnMain">Draft King&#174; Single Flue</div><div class="selBtnHint">Slip-in or bolt-on &middot; fits over one flue tile</div></div></div>
+    <div class="selBtn" id="btn-bt" onclick="selectFamily('bt')"><div class="selBtnIcon">&#127963;</div><div><div class="selBtnMain">Draft King&#174; Multi-Flue Crown Mount</div><div class="selBtnHint">Covers the whole crown &middot; Big Top series</div></div></div>
+    <div class="wizNav" style="margin-top:8px;"><button class="btnRed" onclick="goNext()">Next &#8594;</button></div>
+  </div>
+
+  <div class="wizScreen" id="screen-dk1">
+    <div class="wizQ">Flue tile shape?</div>
+    <div class="wizSub">Look at the top of the flue tile opening</div>
+    <div class="tipBox"><div class="tipIcon">&#128161;</div><div class="tipTxt"><b>Not sure?</b> Most residential chimneys have rectangular clay tile flues. Round flues are typically prefab fireplaces or metal-lined chimneys.</div></div>
+    <div class="selBtn selected" id="btn-rect" onclick="selectShape('rect')"><div class="selBtnIcon">&#9633;</div><div><div class="selBtnMain">Rectangular / Square</div><div class="selBtnHint">Most common &middot; clay tile &middot; has corners</div></div></div>
+    <div class="selBtn" id="btn-round_slip" onclick="selectShape('round_slip')"><div class="selBtnIcon">&#9711;</div><div><div class="selBtnMain">Round &mdash; Slip-In</div><div class="selBtnHint">Cap slides inside the round flue opening</div></div></div>
+    <div class="selBtn" id="btn-round_bolt" onclick="selectShape('round_bolt')"><div class="selBtnIcon">&#128280;</div><div><div class="selBtnMain">Round &mdash; Bolt-On</div><div class="selBtnHint">Cap clamps to the outside of the round flue</div></div></div>
+    <div class="wizNav"><button class="btnRed" onclick="goNext()">Next &#8594;</button><button class="btnBack" onclick="goBack()">&#8592; Back</button></div>
+  </div>
+
+  <div class="wizScreen" id="screen-dk2">
+    <div class="wizQ" id="dk2-title">Measure the flue tile</div>
+    <div class="wizSub" id="dk2-sub">Outside edge to outside edge &middot; round to nearest &frac14;&quot;</div>
+    <div class="diagramCard" id="dk2-diagram">
+      <svg width="100%" viewBox="0 0 300 95" xmlns="http://www.w3.org/2000/svg">
+        <rect x="90" y="10" width="140" height="55" rx="3" fill="none" stroke="#767676" stroke-width="2" stroke-dasharray="5,3"/>
+        <rect x="102" y="22" width="116" height="31" rx="2" fill="none" stroke="#c9c9c9" stroke-width="1"/>
+        <!-- Width arrow (bottom) -->
+        <line x1="90" y1="78" x2="230" y2="78" stroke="#e22927" stroke-width="2"/>
+        <polygon points="90,74 90,82 82,78" fill="#e22927"/>
+        <polygon points="230,74 230,82 238,78" fill="#e22927"/>
+        <text x="160" y="91" text-anchor="middle" font-size="9" fill="#e22927" font-family="Montserrat,system-ui" font-weight="700">WIDTH</text>
+        <!-- Length arrow (left side) -->
+        <line x1="68" y1="10" x2="68" y2="65" stroke="#e22927" stroke-width="2"/>
+        <polygon points="64,10 72,10 68,2" fill="#e22927"/>
+        <polygon points="64,65 72,65 68,73" fill="#e22927"/>
+        <text x="34" y="34" text-anchor="middle" font-size="9" fill="#e22927" font-family="Montserrat,system-ui" font-weight="700">LENGTH</text>
+        <!-- outside edge label -->
+        <text x="160" y="8" text-anchor="middle" font-size="8" fill="#767676" font-family="system-ui">outside edge to outside edge</text>
+      </svg>
+    </div>
+    <div class="diagramCard" id="dk2-diagram-round" style="display:none;">
+      <svg width="100%" viewBox="0 0 280 85" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="140" cy="40" r="36" fill="none" stroke="#767676" stroke-width="2" stroke-dasharray="5,3"/>
+        <circle cx="140" cy="40" r="26" fill="none" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="104" y1="40" x2="176" y2="40" stroke="#e22927" stroke-width="2"/>
+        <polygon points="104,36 104,44 96,40" fill="#e22927"/>
+        <polygon points="176,36 176,44 184,40" fill="#e22927"/>
+        <text x="140" y="78" text-anchor="middle" font-size="10" fill="#e22927" font-family="Montserrat,system-ui" font-weight="700">OUTSIDE DIAMETER</text>
+      </svg>
+    </div>
+    <div class="inputPair" id="dk2-rect-inputs">
+      <div class="inputGroup"><span class="inputLbl">Length (inches)</span><input class="bigInput" id="dk-len" aria-label="Flue tile length in inches" inputmode="decimal" placeholder="9.5"/><div class="inputNote">nearest &frac14;&quot; &middot; 9&frac14;&quot; &rarr; 9.25</div></div>
+      <div class="inputGroup"><span class="inputLbl">Width (inches)</span><input class="bigInput" id="dk-wid" aria-label="Flue tile width in inches" inputmode="decimal" placeholder="13.5"/><div class="inputNote">nearest &frac14;&quot; &middot; 13&frac34;&quot; &rarr; 13.75</div></div>
+    </div>
+    <div class="inputSingle" id="dk2-round-input" style="display:none;">
+      <span class="inputLbl">Outside Diameter (inches)</span>
+      <input class="bigInput" id="dk-dia" aria-label="Flue diameter in inches" inputmode="decimal" placeholder="12.0" style="max-width:200px;margin:0 auto;display:block;"/>
+      <div class="inputNote">outside edge to outside edge &middot; nearest &frac14;&quot;</div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px;">Select finish</div>
+      <div class="finishGrid">
+        <div class="finishCard selected" data-finish="ss_u" onclick="selectFinish(this,'dk')"><div class="finishDot" style="background:#c0c7d6;"></div><div class="finishName">SS Natural</div></div>
+        <div class="finishCard" data-finish="ss_p" onclick="selectFinish(this,'dk')"><div class="finishDot" style="background:#1a1a1a;"></div><div class="finishName">SS Black</div></div>
+        <div class="finishCard" data-finish="galv" onclick="selectFinish(this,'dk')"><div class="finishDot" style="background:#3e3e40;"></div><div class="finishName">Galv Black</div></div>
+        <div class="finishCard" data-finish="copper" onclick="selectFinish(this,'dk')"><div class="finishDot" style="background:#b87333;"></div><div class="finishName">Copper</div></div>
+      </div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px;">Tile height above crown</div>
+      <input class="bigInput" id="dk-tileHeight" aria-label="Tile height above crown in inches" inputmode="decimal" placeholder="e.g. 2.0" style="max-width:200px;margin:0 auto;display:block;font-size:22px;"/>
+      <div class="inputNote">If less than 2&quot; a Leg Kit (SSLK) is recommended</div>
+    </div>
+    <details style="margin-bottom:14px;">
+      <summary style="list-style:none;cursor:pointer;padding:11px 14px;background:var(--surf2);border:1.5px solid var(--border);border-radius:var(--r);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:space-between;">
+        <span>California 5/8&quot; Mesh Code</span>
+        <span style="background:rgba(245,158,11,.15);color:#92400e;font-size:9px;font-weight:800;padding:2px 8px;border-radius:999px;">Rare</span>
+      </summary>
+      <div style="padding:12px;background:var(--surf2);border:1.5px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);">
+        <div class="toggleRow" style="margin-bottom:8px;"><input type="checkbox" class="toggleChk" id="dk-caCode"/><div><div class="toggleMain">California Code Compliant (5/8&quot; mesh)</div><div class="toggleSub">Use only when required by local code. Locks mesh to 5/8&quot;.</div></div></div>
+        <div style="font-size:11px;color:var(--muted);" id="dk-meshNote">Default: 3/4&quot; mesh (standard for most installs)</div>
+      </div>
+    </details>
+    <div class="wizNav"><button class="btnRed" onclick="runDKSelector()">Find my cap &#8594;</button><button class="btnBack" onclick="goBack()">&#8592; Back</button></div>
+  </div>
+
+  <div class="wizScreen" id="screen-dk3">
+    <div id="dk-successBanner" class="successBanner"><div class="successIcon" id="dk-successIcon">&#10003;</div><div class="successTxt" id="dk-successTxt">Match found</div></div>
+    <div class="skuBlock" id="dk-skuBlock" style="margin-bottom:14px;"></div>
+    <div class="resultGrid" id="dk-resultGrid"></div>
+    <div id="dk-trainingCard" class="trainingCard" style="display:none;"><div style="font-size:15px;flex-shrink:0;">&#128208;</div><div class="trainingTxt" id="dk-trainingTxt"></div></div>
+    <div id="dk-legCard" class="warnCard" style="display:none;"><div style="font-size:15px;flex-shrink:0;">&#128295;</div><div class="warnTxt" id="dk-legTxt"></div></div>
+    <button class="btnOutline" onclick="goBack()">&#8592; Adjust selections</button>
+    <button class="btnOutline" onclick="fullReset()">&#8634; Start over</button>
+    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px;">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px;">Job Reference <span style="font-weight:600;text-transform:none;letter-spacing:0;font-size:10px;">(optional)</span></div>
+      <div style="margin-bottom:10px;">
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Job name / address</label>
+        <input id="jobName" type="text" placeholder="e.g. 123 Main St &bull; Smith" autocomplete="off" class="jobField"/>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Technician</label>
+          <input id="techName" type="text" placeholder="e.g. Joe H." autocomplete="off" class="jobField"/>
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Work order / Ref</label>
+          <input id="jobRef" type="text" placeholder="e.g. WO-18422" autocomplete="off" class="jobField"/>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="btnOutline" onclick="copySummaryText()" style="margin-bottom:0;">&#128203; Copy Summary</button>
+        <button class="btnOutline" onclick="openPDF()" style="margin-bottom:0;">&#128196; Print / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wizScreen" id="screen-bt1">
+    <div class="wizQ">Measure the chimney crown</div>
+    <div class="wizSub">Outside edge of crown to outside edge &mdash; the full concrete slab</div>
+    <div class="tipBox"><div class="tipIcon">&#128161;</div><div class="tipTxt"><b>New tech tip:</b> Measure the full crown &mdash; the flat concrete top &mdash; not just the flue tiles. Outside edge to outside edge on both dimensions.</div></div>
+    <div class="diagramCard">
+      <svg width="100%" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg">
+        <rect x="50" y="14" width="200" height="55" rx="3" fill="#e4e4e4" stroke="#767676" stroke-width="1.5"/>
+        <rect x="66" y="22" width="42" height="39" rx="2" fill="#c9c9c9" stroke="#767676" stroke-width="1"/>
+        <rect x="125" y="22" width="42" height="39" rx="2" fill="#c9c9c9" stroke="#767676" stroke-width="1"/>
+        <rect x="184" y="22" width="42" height="39" rx="2" fill="#c9c9c9" stroke="#767676" stroke-width="1"/>
+        <text x="87" y="46" text-anchor="middle" font-size="8" fill="#535353" font-family="system-ui">flue</text>
+        <text x="146" y="46" text-anchor="middle" font-size="8" fill="#535353" font-family="system-ui">flue</text>
+        <text x="205" y="46" text-anchor="middle" font-size="8" fill="#535353" font-family="system-ui">flue</text>
+        <line x1="50" y1="82" x2="250" y2="82" stroke="#e22927" stroke-width="1.8"/>
+        <polygon points="50,78 50,86 42,82" fill="#e22927"/>
+        <polygon points="250,78 250,86 258,82" fill="#e22927"/>
+        <text x="150" y="96" text-anchor="middle" font-size="9" fill="#e22927" font-family="Montserrat,system-ui" font-weight="700">LENGTH</text>
+        <line x1="268" y1="14" x2="268" y2="69" stroke="#e22927" stroke-width="1.8"/>
+        <polygon points="264,14 272,14 268,6" fill="#e22927"/>
+        <polygon points="264,69 272,69 268,77" fill="#e22927"/>
+        <text x="289" y="45" text-anchor="middle" font-size="9" fill="#e22927" font-family="Montserrat,system-ui" font-weight="700" transform="rotate(90,289,45)">WIDTH</text>
+        <text x="150" y="10" text-anchor="middle" font-size="8" fill="#767676" font-family="system-ui">outside edge to outside edge</text>
+      </svg>
+    </div>
+    <div class="inputPair">
+      <div class="inputGroup"><span class="inputLbl">Crown Length (in)</span><input class="bigInput" id="bt-crownL" aria-label="Outside crown length in inches" inputmode="decimal" placeholder="40"/><div class="inputNote">nearest &frac14;&quot;</div></div>
+      <div class="inputGroup"><span class="inputLbl">Crown Width (in)</span><input class="bigInput" id="bt-crownW" aria-label="Outside crown width in inches" inputmode="decimal" placeholder="30"/><div class="inputNote">nearest &frac14;&quot;</div></div>
+    </div>
+    <div class="mathCard">
+      <div class="mathTitle">Live calculation</div>
+      <div class="mathRow"><div><div class="mathLbl">Crown measured</div><div class="mathFormula">entered above</div></div><div class="mathVal" id="bt-crownDisplay">&mdash; &times; &mdash;</div></div>
+      <div class="mathRow"><div><div class="mathLbl">Max screen-to-screen</div><div class="mathFormula">crown &minus; 4&quot; overall (2&quot; per side)</div></div><div class="mathVal computed" id="bt-screenDisplay">&mdash; &times; &mdash;</div></div>
+    </div>
+    <div class="wizNav"><button class="btnRed" onclick="goNext()">Next &#8594;</button><button class="btnBack" onclick="goBack()">&#8592; Back</button></div>
+  </div>
+
+  <div class="wizScreen" id="screen-bt2">
+    <div class="wizQ">Flue height above crown</div>
+    <div class="wizSub">How far does the tallest flue stick up above the crown surface?</div>
+    <div class="diagramCard">
+      <svg width="100%" viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg">
+        <!-- Crown slab -->
+        <rect x="20" y="65" width="240" height="24" rx="3" fill="#e4e4e4" stroke="#767676" stroke-width="1.5"/>
+        <text x="140" y="82" text-anchor="middle" font-size="9" fill="#535353" font-family="system-ui">crown surface</text>
+        <!-- Left short flue (barely above crown) -->
+        <rect x="38" y="50" width="36" height="15" rx="2" fill="#c9c9c9" stroke="#767676" stroke-width="0.8" opacity="0.65"/>
+        <!-- Center tallest flue - clearly above crown -->
+        <rect x="112" y="14" width="50" height="51" rx="2" fill="#c9c9c9" stroke="#767676" stroke-width="1.3"/>
+        <text x="137" y="10" text-anchor="middle" font-size="8" fill="#535353" font-family="system-ui">tallest flue</text>
+        <!-- Right short flue -->
+        <rect x="194" y="53" width="36" height="12" rx="2" fill="#c9c9c9" stroke="#767676" stroke-width="0.8" opacity="0.65"/>
+        <!-- Measurement arrow: top of flue (y=14) to crown surface (y=65) -->
+        <!-- Line stops exactly at crown surface - no overshoot -->
+        <line x1="174" y1="14" x2="174" y2="65" stroke="#e22927" stroke-width="2"/>
+        <!-- Top arrowhead pointing UP -->
+        <polygon points="170,14 178,14 174,6" fill="#e22927"/>
+        <!-- Bottom tick mark AT crown surface (horizontal bar, not downward spike) -->
+        <line x1="168" y1="65" x2="180" y2="65" stroke="#e22927" stroke-width="2.5"/>
+        <!-- HEIGHT label -->
+        <text x="214" y="40" text-anchor="middle" font-size="10" fill="#e22927" font-family="Montserrat,system-ui" font-weight="700">HEIGHT</text>
+        <text x="214" y="53" text-anchor="middle" font-size="8" fill="#e22927" font-family="system-ui">above crown</text>
+      </svg>
+    </div>
+    <input class="bigInput" id="bt-flueH" aria-label="Tallest flue height above crown in inches" inputmode="decimal" placeholder="6.5" style="max-width:220px;margin:0 auto 6px;display:block;"/>
+    <div class="inputNote" style="margin-bottom:12px;">Measure the tallest flue tile above the crown surface</div>
+    <div class="mathCard">
+      <div class="mathTitle">Height calculation</div>
+      <div class="mathRow"><div><div class="mathLbl">Flue above crown</div><div class="mathFormula">measured above</div></div><div class="mathVal" id="bt-flueDisplay">&mdash;</div></div>
+      <div class="mathRow"><div><div class="mathLbl">Min cap height needed</div><div class="mathFormula">flue height + 5&quot;</div></div><div class="mathVal computed" id="bt-minHDisplay">&mdash;</div></div>
+      <div class="mathRow"><div><div class="mathLbl">Catalog height to order</div><div class="mathFormula">round up to next catalog size</div></div><div class="mathVal green" id="bt-catHDisplay">&mdash;</div></div>
+    </div>
+    <div class="wizNav"><button class="btnRed" onclick="goNext()">Next &#8594;</button><button class="btnBack" onclick="goBack()">&#8592; Back</button></div>
+  </div>
+
+  <div class="wizScreen" id="screen-bt3">
+    <div class="wizQ">Finish &amp; options</div>
+    <div class="wizSub">Select material finish and any special conditions</div>
+    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px;">Select finish</div>
+    <div class="finishGrid three" style="margin-bottom:16px;">
+      <div class="finishCard selected" data-finish="stainless" onclick="selectFinish(this,'bt')"><div class="finishDot" style="background:#c0c7d6;"></div><div class="finishName">SS Natural</div></div>
+      <div class="finishCard" data-finish="black" onclick="selectFinish(this,'bt')"><div class="finishDot" style="background:#1a1a1a;"></div><div class="finishName">Galv Black</div></div>
+      <div class="finishCard" data-finish="copper" onclick="selectFinish(this,'bt')"><div class="finishDot" style="background:#b87333;"></div><div class="finishName">Copper</div></div>
+    </div>
+    <div class="toggleRow"><input type="checkbox" class="toggleChk" id="bt-slope"/><div><div class="toggleMain">Crown is sloped / uneven</div><div class="toggleSub">Tool will also show a hinged BTH alternative (SS only) when available.</div></div></div>
+    <div class="toggleRow"><input type="checkbox" class="toggleChk" id="bt-hingeRec"/><div><div class="toggleMain">Request hinged option <span class="badge">SS only</span></div><div class="toggleSub">Hinged Big Top (BTH) is helpful when access is tight. Stainless only.</div></div></div>
+    <div class="infoBox"><div style="font-size:14px;flex-shrink:0;">&#8505;&#65039;</div><div class="infoTxt"><b>Tech tip:</b> In oil/coal or wood-primary applications, avoid black powder coat galvanized. Prefer stainless.</div></div>
+    <div class="wizNav"><button class="btnRed" onclick="runBTSelector()">Find my cap &#8594;</button><button class="btnBack" onclick="goBack()">&#8592; Back</button></div>
+  </div>
+
+  <div class="wizScreen" id="screen-bt4">
+    <div id="bt-successBanner" class="successBanner"><div class="successIcon" id="bt-successIcon">&#10003;</div><div class="successTxt" id="bt-successTxt">Match found</div></div>
+    <div class="skuBlock" id="bt-skuBlock" style="margin-bottom:14px;"></div>
+    <div class="resultGrid" id="bt-resultGrid"></div>
+    <div id="bt-trainingCard" class="trainingCard" style="display:none;"><div style="font-size:15px;flex-shrink:0;">&#128208;</div><div class="trainingTxt" id="bt-trainingTxt"></div></div>
+    <div id="bt-warnCard" class="warnCard" style="display:none;"><div style="font-size:15px;flex-shrink:0;">&#9888;&#65039;</div><div class="warnTxt" id="bt-warnTxt"></div></div>
+    <div id="bt-customCard" class="customCard" style="display:none;"><div class="customTitle">Custom Big Top Review</div><div class="customTxt" id="bt-customTxt"></div></div>
+    <button class="btnOutline" onclick="goBack()">&#8592; Adjust selections</button>
+    <button class="btnOutline" onclick="fullReset()">&#8634; Start over</button>
+    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px;">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px;">Job Reference <span style="font-weight:600;text-transform:none;letter-spacing:0;font-size:10px;">(optional)</span></div>
+      <div style="margin-bottom:10px;">
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Job name / address</label>
+        <input id="bt-jobName" type="text" placeholder="e.g. 123 Main St &bull; Smith" autocomplete="off" class="jobField"/>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Technician</label>
+          <input id="bt-techName" type="text" placeholder="e.g. Joe H." autocomplete="off" class="jobField"/>
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Work order / Ref</label>
+          <input id="bt-jobRef" type="text" placeholder="e.g. WO-18422" autocomplete="off" class="jobField"/>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="btnOutline" onclick="copySummaryText()" style="margin-bottom:0;">&#128203; Copy Summary</button>
+        <button class="btnOutline" onclick="openPDF()" style="margin-bottom:0;">&#128196; Print / PDF</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="stickyResult" id="stickyResult">
+  <div class="stickyResultInner">
+    <div style="min-width:0;">
+      <div class="stickyLabel" id="stickyLabel">Select cap type to begin</div>
+      <div class="skuDisplay empty" id="skuDisplay">&mdash; waiting for selections &mdash;</div>
+    </div>
+    <button class="copySkuBtn" id="copySkuBtn" disabled onclick="copySku()">Copy SKU</button>
+  </div>
+</div>
+
+<div class="siteFooter">
+  <strong style="color:rgba(255,255,255,.80);">HY-C&#174; Company</strong> &nbsp;&middot;&nbsp; HY-GUARD EXCLUSION&#174; Field Tools &nbsp;&middot;&nbsp;
+  <a href="https://hy-c.com" style="color:rgba(255,255,255,.50);">hy-c.com</a> &nbsp;&middot;&nbsp;
+  800-325-7076 &nbsp;&middot;&nbsp; St. Louis, Missouri
+</div>
+
+<script>
+
+
+// -- Theme --
+const THEME_KEY='hyc_chimney_v2_theme';
+function setTheme(m){
+  document.body.setAttribute('data-theme',m);
+  document.documentElement.setAttribute('data-theme',m);
+  localStorage.setItem(THEME_KEY,m);
+  const sp=document.getElementById('themeTxt');
+  if(sp)sp.textContent=m==='dark'?' Dark':' Light';
+}
+(function(){setTheme(localStorage.getItem(THEME_KEY)||'light');})();
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  setTheme(document.body.getAttribute('data-theme')==='dark'?'light':'dark');
+});
+
+// -- State --
+const state={
+  family:'dk', shape:'rect',
+  dkFinish:'ss_u', btFinish:'stainless',
+  currentScreen:0, lastSku:null,
+};
+
+const DK_FLOW=['screen-0','screen-dk1','screen-dk2','screen-dk3'];
+const BT_FLOW=['screen-0','screen-bt1','screen-bt2','screen-bt3','screen-bt4'];
+function getFlow(){return state.family==='dk'?DK_FLOW:BT_FLOW;}
+
+function showScreen(idx){
+  state.currentScreen=idx;
+  document.querySelectorAll('.wizScreen').forEach(s=>s.classList.remove('active'));
+  const flow=getFlow();
+  if(idx<flow.length)document.getElementById(flow[idx]).classList.add('active');
+  updateProgress();
+  window.scrollTo(0,0);
+}
+function goNext(){const f=getFlow();if(state.currentScreen<f.length-1)showScreen(state.currentScreen+1);}
+function goBack(){if(state.currentScreen>0)showScreen(state.currentScreen-1);}
+
+function updateProgress(){
+  const flow=getFlow(),total=flow.length,current=state.currentScreen;
+  document.getElementById('progressPips').innerHTML=flow.map((_,i)=>
+    `<div class="wizPip ${i<current?'done':i===current?'active':''}"></div>`
+  ).join('');
+  document.getElementById('progressTxt').textContent='Step '+(current+1)+' of '+total;
+}
+
+function selectFamily(f){
+  state.family=f;
+  document.getElementById('btn-dk').classList.toggle('selected',f==='dk');
+  document.getElementById('btn-bt').classList.toggle('selected',f==='bt');
+}
+function selectShape(s){
+  state.shape=s;
+  ['rect','round_slip','round_bolt'].forEach(v=>
+    document.getElementById('btn-'+v).classList.toggle('selected',v===s)
+  );
+  const isRound=s.startsWith('round');
+  document.getElementById('dk2-title').textContent=isRound?'Measure the flue tile diameter':'Measure the flue tile';
+  document.getElementById('dk2-sub').textContent=isRound?'Outside diameter \u00b7 round to nearest 1/4"':'Outside edge to outside edge \u00b7 round to nearest 1/4"';
+  document.getElementById('dk2-diagram').style.display=isRound?'none':'';
+  document.getElementById('dk2-diagram-round').style.display=isRound?'':'none';
+  document.getElementById('dk2-rect-inputs').style.display=isRound?'none':'';
+  document.getElementById('dk2-round-input').style.display=isRound?'':'none';
+}
+function selectFinish(el,which){
+  const parent=el.closest('.finishGrid');
+  parent.querySelectorAll('.finishCard').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  if(which==='dk')state.dkFinish=el.dataset.finish;
+  else state.btFinish=el.dataset.finish;
+}
+
+document.getElementById('dk-caCode').addEventListener('change',function(){
+  document.getElementById('dk-meshNote').textContent=this.checked
+    ?'Mesh locked to 5/8" (California code)'
+    :'Default: 3/4" mesh (standard for most installs)';
+});
+
+function toNum(v){
+  const raw=String(v??'').trim().replace(/[″"]/g,'').replace(/¼/g,' 1/4').replace(/½/g,' 1/2').replace(/¾/g,' 3/4').trim();
+  if(/^\d+(?:\.\d*)?$|^\.\d+$/.test(raw)){
+    const n=Number(raw);return Number.isFinite(n)?n:null;
+  }
+  const m=raw.match(/^(?:(\d+)[\s-]+)?(\d+)\s*\/\s*(\d+)$/);
+  if(!m||+m[3]===0||+m[2]>=+m[3])return null;
+  const n=+(m[1]||0)+(+m[2]/+m[3]);return Number.isFinite(n)?n:null;
+}
+
+const BT_SCREEN_MARGIN_EACH = 2;
+function btScreenTarget(dimension){return dimension - BT_SCREEN_MARGIN_EACH * 2;}
+
+function bt_updateCrownMath(){
+  const L=toNum(document.getElementById('bt-crownL').value);
+  const W=toNum(document.getElementById('bt-crownW').value);
+  document.getElementById('bt-crownDisplay').textContent=(L!=null&&W!=null)?L+'" \u00d7 '+W+'"':'-- \u00d7 --';
+  document.getElementById('bt-screenDisplay').textContent=
+    (L!=null&&W!=null&&btScreenTarget(L)>0&&btScreenTarget(W)>0)
+      ?(btScreenTarget(L).toFixed(2)+'" \u00d7 '+btScreenTarget(W).toFixed(2)+'"')
+      :'-- \u00d7 --';
+}
+function bt_updateHeightMath(){
+  const h=toNum(document.getElementById('bt-flueH').value);
+  document.getElementById('bt-flueDisplay').textContent=h!=null?h+'"':'--';
+  if(h!=null){
+    const minH=h+5;
+    document.getElementById('bt-minHDisplay').textContent=minH.toFixed(1)+'"';
+    const catH=bt_nextHeight('stainless',minH);
+    document.getElementById('bt-catHDisplay').textContent=catH?catH+'" (catalog size)':'No standard size -- custom needed';
+  }else{
+    document.getElementById('bt-minHDisplay').textContent='--';
+    document.getElementById('bt-catHDisplay').textContent='--';
+  }
+}
+document.getElementById('bt-crownL').addEventListener('input',bt_updateCrownMath);
+document.getElementById('bt-crownW').addEventListener('input',bt_updateCrownMath);
+document.getElementById('bt-flueH').addEventListener('input',bt_updateHeightMath);
+
+const DATA=[
+  {mesh:'3/4',cat:'rect',cap:'5x9',  fit:{minL:3.5, minW:7.5, maxL:5.5, maxW:9.5},  sku:{ss_u:'SS59U',  ss_p:'SS59P',  galv:'CB059',   copper:null}},
+  {mesh:'3/4',cat:'rect',cap:'9x9',  fit:{minL:7.5, minW:7.5, maxL:9.5, maxW:9.5},  sku:{ss_u:'SS99U',  ss_p:'SS99P',  galv:'CB099',   copper:'CP99'}},
+  {mesh:'3/4',cat:'rect',cap:'9x13', fit:{minL:7.5, minW:11.5,maxL:9.5, maxW:13.5}, sku:{ss_u:'SS913U', ss_p:'SS913P', galv:'CB0913',  copper:'CP913'}},
+  {mesh:'3/4',cat:'rect',cap:'9x18', fit:{minL:7.5, minW:16.5,maxL:9.25,maxW:18.25},sku:{ss_u:'SS918U', ss_p:'SS918P', galv:'CB0918',  copper:'CP918'}},
+  {mesh:'3/4',cat:'rect',cap:'11x11',fit:{minL:9.75,minW:9.75,maxL:12,  maxW:12},   sku:{ss_u:'SS1111U',ss_p:'SS1111P',galv:'CB01111', copper:null}},
+  {mesh:'3/4',cat:'rect',cap:'12x16',fit:{minL:10,  minW:14,  maxL:12.5,maxW:16.25},sku:{ss_u:'SS1216U',ss_p:'SS1216P',galv:'CB01216', copper:'CP1216'}},
+  {mesh:'3/4',cat:'rect',cap:'13x13',fit:{minL:11.5,minW:11.5,maxL:13.5,maxW:13.5}, sku:{ss_u:'SS1313U',ss_p:'SS1313P',galv:'CB01313', copper:'CP1313'}},
+  {mesh:'3/4',cat:'rect',cap:'13x18',fit:{minL:11.5,minW:16.5,maxL:13.25,maxW:18.25},sku:{ss_u:'SS1318U',ss_p:'SS1318P',galv:'CB01318', copper:'CP1318'}},
+  {mesh:'3/4',cat:'rect',cap:'15x15',fit:{minL:13.75,minW:13.75,maxL:16, maxW:16},  sku:{ss_u:'SS1515U',ss_p:'SS1515P',galv:'CB01515', copper:null}},
+  {mesh:'3/4',cat:'rect',cap:'18x18',fit:{minL:16.5,minW:16.5,maxL:18,  maxW:18},   sku:{ss_u:'SS1818U',ss_p:'SS1818P',galv:'CB01818', copper:'CP1818'}},
+  {mesh:'3/4',cat:'rect',cap:'20x20',fit:{minL:18.5,minW:18.5,maxL:20.25,maxW:20.25},sku:{ss_u:'SS2020U',ss_p:'SS2020P',galv:'CB02020', copper:null}},
+  {mesh:'3/4',cat:'round_slip',cap:'10 round',fit:{minD:9.5, maxD:10.25},sku:{ss_u:'SS811U',ss_p:'SS811P',galv:'CB0811',copper:null}},
+  {mesh:'3/4',cat:'round_slip',cap:'12 round',fit:{minD:11.5,maxD:12.5}, sku:{ss_u:'SS813U',ss_p:'SS813P',galv:'CB0813',copper:null}},
+  {mesh:'3/4',cat:'round_slip',cap:'14 round',fit:{minD:13.5,maxD:14.5}, sku:{ss_u:'SS815U',ss_p:'SS815P',galv:'CB0815',copper:null}},
+  {mesh:'3/4',cat:'round_slip',cap:'16 round',fit:{minD:15.5,maxD:16.5}, sku:{ss_u:'SS816U',ss_p:'SS816P',galv:'CB0816',copper:null}},
+  {mesh:'3/4',cat:'round_slip',cap:'18 round',fit:{minD:17.5,maxD:18.5}, sku:{ss_u:'SS818U',ss_p:'SS818P',galv:'CB0818',copper:null}},
+  {mesh:'3/4',cat:'round_bolt',cap:'8 round', fit:{minD:7.5, maxD:8.5},  sku:{ss_u:'SS8U',  ss_p:'SS8P',  galv:'CB08',  copper:null}},
+  {mesh:'3/4',cat:'round_bolt',cap:'10 round',fit:{minD:9.5, maxD:10.25},sku:{ss_u:'SS10U', ss_p:'SS10P', galv:'CB010', copper:null}},
+  {mesh:'3/4',cat:'round_bolt',cap:'12 round',fit:{minD:11.5,maxD:12.5}, sku:{ss_u:'SS12U', ss_p:'SS12P', galv:'CB012', copper:null}},
+  {mesh:'3/4',cat:'round_bolt',cap:'14 round',fit:{minD:13.5,maxD:14.5}, sku:{ss_u:'SS14U', ss_p:'SS14P', galv:'CB014', copper:null}},
+  {mesh:'3/4',cat:'round_bolt',cap:'16 round',fit:{minD:15.5,maxD:16.5}, sku:{ss_u:'SS16U', ss_p:'SS16P', galv:'CB016', copper:null}},
+  {mesh:'3/4',cat:'round_bolt',cap:'18 round',fit:{minD:17.5,maxD:18.5}, sku:{ss_u:'SS18U', ss_p:'SS18P', galv:'CB018', copper:null}},
+  {mesh:'5/8',cat:'rect',cap:'9x9',  fit:{minL:7.5, minW:7.5, maxL:9.5, maxW:9.5},  sku:{ss_u:'SSC99U',  ss_p:'SSC99P',  galv:'CBC99',  copper:null}},
+  {mesh:'5/8',cat:'rect',cap:'9x13', fit:{minL:7.5, minW:11.5,maxL:9.5, maxW:13.5}, sku:{ss_u:'SSC913U', ss_p:'SSC913P', galv:'CBC913', copper:null}},
+  {mesh:'5/8',cat:'rect',cap:'9x18', fit:{minL:7.5, minW:16.5,maxL:9.25,maxW:18.25},sku:{ss_u:'SSC918U', ss_p:'SSC918P', galv:'CBC918', copper:null}},
+  {mesh:'5/8',cat:'rect',cap:'11x11',fit:{minL:9.75,minW:9.75,maxL:12,  maxW:12},   sku:{ss_u:'SSC1111U',ss_p:'SSC1111P',galv:'CBC1111',copper:null}},
+  {mesh:'5/8',cat:'rect',cap:'12x16',fit:{minL:10,  minW:14,  maxL:12.5,maxW:16.25},sku:{ss_u:'SSC1216U',ss_p:'SSC1216P',galv:'CBC1216',copper:null}},
+  {mesh:'5/8',cat:'rect',cap:'13x13',fit:{minL:11.5,minW:11.5,maxL:13.5,maxW:13.5}, sku:{ss_u:'SSC1313U',ss_p:'SSC1313P',galv:'CBC1313',copper:null}},
+  {mesh:'5/8',cat:'rect',cap:'15x15',fit:{minL:13.75,minW:13.75,maxL:16, maxW:16},  sku:{ss_u:'SSC1515U',ss_p:'SSC1515P',galv:'CBC1515',copper:null}},
+  {mesh:'5/8',cat:'rect',cap:'18x18',fit:{minL:16.5,minW:16.5,maxL:18,  maxW:18},   sku:{ss_u:'SSC1818U',ss_p:'SSC1818P',galv:'CBC1818',copper:null}},
+  {mesh:'5/8',cat:'rect',cap:'20x20',fit:{minL:18.5,minW:18.5,maxL:20.25,maxW:20.25},sku:{ss_u:'SSC2020U',ss_p:'SSC2020P',galv:'CBC2020',copper:null}},
+  {mesh:'5/8',cat:'round_slip',cap:'10 round',fit:{minD:9.5, maxD:10.25},sku:{ss_u:'SSC811U',ss_p:'SSC811P',galv:'CBC811',copper:null}},
+  {mesh:'5/8',cat:'round_slip',cap:'12 round',fit:{minD:11.5,maxD:12.5}, sku:{ss_u:'SSC813U',ss_p:'SSC813P',galv:'CBC813',copper:null}},
+  {mesh:'5/8',cat:'round_slip',cap:'14 round',fit:{minD:13.5,maxD:14.5}, sku:{ss_u:'SSC815U',ss_p:'SSC815P',galv:'CBC815',copper:null}},
+  {mesh:'5/8',cat:'round_slip',cap:'16 round',fit:{minD:15.5,maxD:16.5}, sku:{ss_u:'SSC816U',ss_p:'SSC816P',galv:'CBC816',copper:null}},
+  {mesh:'5/8',cat:'round_slip',cap:'18 round',fit:{minD:17.5,maxD:18.5}, sku:{ss_u:'SSC818U',ss_p:'SSC818P',galv:'CBC818',copper:null}},
+];
+
+const BIG_TOP=[
+  {st:[10,10],sku:{copper:{9:'CBT1010',12:'CBT1010K-12W',14:'CBT1010K-14W'},stainless:{8:'BT1010',10:'BT1010K-10W',14:'BT1010K-14W'},hinged:{8:'BTH1010',10:'BTH1010K-10W',14:'BTH1010K-14W'},black:{8:'BBT1010',10:'BBT1010K-10W',14:'BBT1010K-14W'}}},
+  {st:[10,14],sku:{copper:{9:'CBT1014',12:'CBT1014K-12W',14:'CBT1014K-14W'},stainless:{8:'BT1014',10:'BT1014K-10W',14:'BT1014K-14W'},hinged:{8:'BTH1014',10:'BTH1014K-10W',14:'BTH1014K-14W'},black:{8:'BBT1014',10:'BBT1014K-10W',14:'BBT1014K-14W'}}},
+  {st:[13,19],sku:{copper:{9:'CBT1319',12:'CBT1319K-12W',14:'CBT1319K-14W'},stainless:{8:'BT1319',10:'BT1319K-10W',14:'BT1319K-14W'},hinged:{8:'BTH1319',10:'BTH1319K-10W',14:'BTH1319K-14W'},black:{8:'BBT1319',10:'BBT1319K-10W',14:'BBT1319K-14W'}}},
+  {st:[14,14],sku:{copper:{9:'CBT1414',12:'CBT1414K-12W',14:'CBT1414K-14W'},stainless:{8:'BT1414',10:'BT1414K-10W',14:'BT1414K-14W'},hinged:{8:'BTH1414',10:'BTH1414K-10W',14:'BTH1414K-14W'},black:{8:'BBT1414',10:'BBT1414K-10W',14:'BBT1414K-14W'}}},
+  {st:[17,17],sku:{copper:{9:'CBT1717',12:'CBT1717K-12W',14:'CBT1717K-14W'},stainless:{8:'BT1717',10:'BT1717K-10W',14:'BT1717K-14W'},hinged:{8:'BTH1717',10:'BTH1717K-10W',14:'BTH1717K-14W'},black:{8:'BBT1717',10:'BBT1717K-10W',14:'BBT1717K-14W'}}},
+  {st:[14,21],sku:{copper:{9:'CBT1421K',12:'CBT1421K-12W',14:'CBT1421K-14W'},stainless:{8:'BT1421K',10:'BT1421K-10W',14:'BT1421K-14W'},hinged:{8:'BTH1421K',10:'BTH1421K-10W',14:'BTH1421K-14W'},black:{8:'BBT1421K',10:'BBT1421K-10W',14:'BBT1421K-14W'}}},
+  {st:[14,26],sku:{copper:{9:'CBT1426K',12:'CBT1426K-12W',14:'CBT1426K-14W'},stainless:{8:'BT1426K',10:'BT1426K-10W',14:'BT1426K-14W'},hinged:{8:'BTH1426K',10:'BTH1426K-10W',14:'BTH1426K-14W'},black:{8:'BBT1426K',10:'BBT1426K-10W',14:'BBT1426K-14W'}}},
+  {st:[14,30],sku:{copper:{9:'CBT1430K',12:'CBT1430K-12W',14:'CBT1430K-14W'},stainless:{8:'BT1430K',10:'BT1430K-10W',14:'BT1430K-14W'},hinged:{8:'BTH1430K',10:'BTH1430K-10W',14:'BTH1430K-14W'},black:{8:'BBT1430K',10:'BBT1430K-10W',14:'BBT1430K-14W'}}},
+  {st:[14,34],sku:{copper:{9:'CBT1434K',12:'CBT1434K-12W',14:'CBT1434K-14W'},stainless:{8:'BT1434K',10:'BT1434K-10W',14:'BT1434K-14W'},hinged:{8:'BTH1434K',10:'BTH1434K-10W',14:'BTH1434K-14W'},black:{8:'BBT1434K',10:'BBT1434K-10W',14:'BBT1434K-14W'}}},
+  {st:[15,37],sku:{copper:{9:'CBT1537K',12:'CBT1537K-12W',14:'CBT1537K-14W'},stainless:{8:'BT1537K',10:'BT1537K-10W',14:'BT1537K-14W'},hinged:{8:'BTH1537K',10:'BTH1537K-10W',14:'BTH1537K-14W'},black:{8:'BBT1537K',10:'BBT1537K-10W',14:'BBT1537K-14W'}}},
+  {st:[17,29],sku:{copper:{9:'CBT1729K',12:'CBT1729K-12W',14:'CBT1729K-14W'},stainless:{8:'BT1729K',10:'BT1729K-10W',14:'BT1729K-14W'},hinged:{8:'BTH1729K',10:'BTH1729K-10W',14:'BTH1729K-14W'},black:{8:'BBT1729K',10:'BBT1729K-10W',14:'BBT1729K-14W'}}},
+  {st:[17,35],sku:{copper:{9:'CBT1735K',12:'CBT1735K-12W',14:'CBT1735K-14W'},stainless:{8:'BT1735K',10:'BT1735K-10W',14:'BT1735K-14W'},hinged:{8:'BTH1735K',10:'BTH1735K-10W',14:'BTH1735K-14W'},black:{8:'BBT1735K',10:'BBT1735K-10W',14:'BBT1735K-14W'}}},
+  {st:[17,41],sku:{copper:{9:'CBT1741K',12:'CBT1741K-12W',14:'CBT1741K-14W'},stainless:{8:'BT1741K',10:'BT1741K-10W',14:'BT1741K-14W'},hinged:{8:'BTH1741K',10:'BTH1741K-10W',14:'BTH1741K-14W'},black:{8:'BBT1741K',10:'BBT1741K-10W',14:'BBT1741K-14W'}}},
+  {st:[17,49],sku:{copper:{9:'CBT1749K',12:'CBT1749K-12W',14:'CBT1749K-14W'},stainless:{8:'BT1749K',10:'BT1749K-10W',14:'BT1749K-14W'},hinged:{8:'BTH1749K',10:'BTH1749K-10W',14:'BTH1749K-14W'},black:{8:'BBT1749K',10:'BBT1749K-10W',14:'BBT1749K-14W'}}},
+  {st:[17,53],sku:{copper:{9:'CBT1753K',12:'CBT1753K-12W',14:'CBT1753K-14W'},stainless:{8:'BT1753K',10:'BT1753K-10W',14:'BT1753K-14W'},hinged:{8:'BTH1753K',10:'BTH1753K-10W',14:'BTH1753K-14W'},black:{8:'BBT1753K',10:'BBT1753K-10W',14:'BBT1753K-14W'}}},
+  {st:[17,58],sku:{copper:{9:'CBT1758K',12:'CBT1758K-12W',14:'CBT1758K-14W'},stainless:{8:'BT1758K',10:'BT1758K-10W',14:'BT1758K-14W'},hinged:{8:'BTH1758K',10:'BTH1758K-10W',14:'BTH1758K-14W'},black:{8:'BBT1758K',10:'BBT1758K-10W',14:'BBT1758K-14W'}}},
+  {st:[17,64],sku:{copper:{9:'CBT1764K',12:'CBT1764K-12W',14:'CBT1764K-14W'},stainless:{8:'BT1764K',10:'BT1764K-10W',14:'BT1764K-14W'},hinged:{8:'BTH1764K',10:'BTH1764K-10W',14:'BTH1764K-14W'},black:{8:'BBT1764K',10:'BBT1764K-10W',14:'BBT1764K-14W'}}},
+];
+
+function normLW(a,b){return a>=b?[a,b]:[b,a];}
+function capArea(s){const m=s.match(/(\d+)x(\d+)/i);return m?+m[1]*+m[2]:999999;}
+function findMatches(mesh,cat,L,W){
+  const cands=DATA.filter(r=>r.mesh===mesh&&r.cat===cat);
+  if(cat.startsWith('round')){const d=L;return cands.filter(r=>d>=r.fit.minD&&d<=r.fit.maxD);}
+  const[l,w]=normLW(L,W);
+  return cands.filter(r=>{
+    const[minL,minW]=normLW(r.fit.minL,r.fit.minW);
+    const[maxL,maxW]=normLW(r.fit.maxL,r.fit.maxW);
+    return l>=minL&&w>=minW&&l<=maxL&&w<=maxW;
+  });
+}
+function smallest(matches){
+  return matches.slice().sort((a,b)=>{
+    const d=capArea(a.cap)-capArea(b.cap);
+    return d!==0?d:a.cap.localeCompare(b.cap);
+  })[0];
+}
+function finishLbl(k){return({ss_u:'Stainless Steel Natural',ss_p:'Stainless Steel Black',galv:'Galvanized Black',copper:'Copper'})[k]||k;}
+function btFinishLbl(k){return({stainless:'SS Natural (BT)',black:'Galv Black (BBT)',copper:'Copper (CBT)'})[k]||k;}
+function bt_nextHeight(finish,needed){
+  const heights=({copper:[9,12,14],stainless:[8,10,14],hinged:[8,10,14],black:[8,10,14]})[finish]||[];
+  for(const h of heights){if(needed<=h)return h;}
+  return null;
+}
+function bt_largest(targetL,targetW){
+  const[tL,tW]=normLW(targetL,targetW);
+  const sorted=BIG_TOP.slice().sort((a,b)=>b.st[0]*b.st[1]-a.st[0]*a.st[1]);
+  for(const p of sorted){
+    const[sL,sW]=normLW(p.st[0],p.st[1]);
+    if(sL<=tL&&sW<=tW)return p;
+  }
+  return null;
+}
+
+function setStickyEmpty(msg){
+  document.getElementById('stickyLabel').textContent=msg||'Complete all steps to get your SKU';
+  document.getElementById('skuDisplay').textContent='-- waiting --';
+  document.getElementById('skuDisplay').className='skuDisplay empty';
+  document.getElementById('copySkuBtn').disabled=true;
+  state.lastSku=null;
+}
+function setStickyResult(label,sku){
+  document.getElementById('stickyLabel').textContent=label;
+  document.getElementById('skuDisplay').textContent=sku;
+  document.getElementById('skuDisplay').className='skuDisplay';
+  document.getElementById('copySkuBtn').disabled=false;
+  state.lastSku=sku;
+}
+function copySku(){
+  if(!state.lastSku)return;
+  navigator.clipboard.writeText(state.lastSku).then(()=>{
+    const btn=document.getElementById('copySkuBtn');
+    const orig=btn.textContent;
+    btn.textContent='Copied &#10003;';
+    setTimeout(()=>btn.textContent=orig,1500);
+  });
+}
+
+function makeSkuLine(title,sku){
+  return `<div class="skuLine"><div class="skuLeft"><div class="skuTitle2">${title}</div><div class="skuValue2">${sku}</div></div><button class="skuCopy" onclick="navigator.clipboard.writeText('${sku}').then(()=>{this.textContent='Copied &#10003;';setTimeout(()=>this.textContent='Copy',1500)})">Copy</button></div>`;
+}
+function makeStatCard(lbl,val,cls){
+  return `<div class="statCard"><div class="statLbl">${lbl}</div><div class="statVal ${cls||''}">${val}</div></div>`;
+}
+
+function runDKSelector(){
+  const mesh=document.getElementById('dk-caCode').checked?'5/8':'3/4';
+  const cat=state.shape;
+  const finish=state.dkFinish;
+  const isRound=cat.startsWith('round');
+  const L=toNum(document.getElementById(isRound?'dk-dia':'dk-len').value);
+  const W=isRound?null:toNum(document.getElementById('dk-wid').value);
+  if(L==null||L<=0||(!isRound&&(W==null||W<=0))){alert('Please enter the flue tile measurements before continuing.');return;}
+  const matches=findMatches(mesh,cat,L,W??0);
+  showScreen(DK_FLOW.length-1);
+  const banner=document.getElementById('dk-successBanner');
+  const icon=document.getElementById('dk-successIcon');
+  const txt=document.getElementById('dk-successTxt');
+  const skuBlock=document.getElementById('dk-skuBlock');
+  const grid=document.getElementById('dk-resultGrid');
+  const trainCard=document.getElementById('dk-trainingCard');
+  const legCard=document.getElementById('dk-legCard');
+  if(!matches.length){
+    banner.className='successBanner warn';
+    icon.className='successIcon warn';icon.textContent='!';
+    txt.className='successTxt warn';
+    txt.textContent='No standard size fits -- custom cap recommended';
+    skuBlock.innerHTML='';
+    grid.innerHTML=makeStatCard('Measurement',isRound?(L+'" dia'):(L+'" \u00d7 '+W),'')
+      +makeStatCard('Finish',finishLbl(finish),'')
+      +makeStatCard('Mesh',mesh+'" mesh','');
+    trainCard.style.display='none';legCard.style.display='none';
+    setStickyEmpty('No standard size -- see result');
+    return;
+  }
+  const best=smallest(matches);
+  const sku=best.sku?.[finish]??null;
+  const tileH=toNum(document.getElementById('dk-tileHeight').value);
+  const needsLeg=tileH!=null&&tileH<2;
+  banner.className='successBanner';
+  icon.className='successIcon';icon.textContent='&#10003;';
+  txt.className='successTxt';
+  txt.textContent=sku
+    ?('Match found -- '+best.cap+' cap fits your '+(isRound?L+'" dia':L+'" \u00d7 '+W+'"')+' flue')
+    :('Size found: '+best.cap+' -- that finish is not offered for this size');
+  skuBlock.innerHTML=sku
+    ?makeSkuLine(finishLbl(finish)+' SKU',sku)
+    :'<div style="color:var(--muted);font-size:13px;padding:8px 0;">Finish not available for this size -- try SS Natural or contact distributor.</div>';
+  grid.innerHTML=
+    makeStatCard('Cap size',best.cap,'mono')
+    +makeStatCard('Finish',finishLbl(finish),'')
+    +makeStatCard('Mesh',mesh+'" mesh','')
+    +makeStatCard('Leg kit',needsLeg?'SSLK required':tileH==null?'Enter height above':tileH>=2?'Not needed':'--',needsLeg?'warn':tileH>=2?'ok':'');
+  trainCard.style.display='';
+  const fitRangeText=cat.startsWith('round')
+    ?(best.fit.minD+'" to '+best.fit.maxD+'" diameter')
+    :(best.fit.minL+'" \u00d7 '+best.fit.minW+'" to '+best.fit.maxL+'" \u00d7 '+best.fit.maxW+'"');
+  document.getElementById('dk-trainingTxt').innerHTML=
+    '<b>Why this cap?</b> The '+best.cap+' is the smallest standard cap that fits your '+(isRound?L+'"':L+'" \u00d7 '+W+'"')+' flue. Fit range: '+fitRangeText+'.';
+  if(needsLeg){
+    legCard.style.display='';
+    document.getElementById('dk-legTxt').innerHTML=
+      '<b>Leg Kit required (SSLK).</b> Tile is less than 2" above the crown -- the cap needs leg extensions to seat properly. Order one SSLK per cap, or SSLK-M (25-pack) for multiple.';
+  }else{legCard.style.display='none';}
+  if(sku)setStickyResult(best.cap+' \u00b7 '+finishLbl(finish),sku);
+  else setStickyEmpty('Finish not available -- see result');
+}
+
+function runBTSelector(){
+  const finish=state.btFinish;
+  const crownL=toNum(document.getElementById('bt-crownL').value);
+  const crownW=toNum(document.getElementById('bt-crownW').value);
+  const flueH=toNum(document.getElementById('bt-flueH').value);
+  const sloped=document.getElementById('bt-slope').checked;
+  const hingeRec=document.getElementById('bt-hingeRec').checked||sloped;
+  if(crownL==null||crownW==null||flueH==null||crownL<=0||crownW<=0||flueH<0){alert('Please fill in crown dimensions and flue height before continuing.');return;}
+  const targetL=btScreenTarget(crownL),targetW=btScreenTarget(crownW);
+  showScreen(BT_FLOW.length-1);
+  const banner=document.getElementById('bt-successBanner');
+  const icon=document.getElementById('bt-successIcon');
+  const txt=document.getElementById('bt-successTxt');
+  const skuBlock=document.getElementById('bt-skuBlock');
+  const grid=document.getElementById('bt-resultGrid');
+  const trainCard=document.getElementById('bt-trainingCard');
+  const warnCard=document.getElementById('bt-warnCard');
+  const customCard=document.getElementById('bt-customCard');
+  trainCard.style.display='none';warnCard.style.display='none';customCard.style.display='none';
+  if(targetL<=0||targetW<=0){
+    banner.className='successBanner warn';
+    icon.className='successIcon warn';icon.textContent='!';
+    txt.className='successTxt warn';txt.textContent='Crown too small -- check measurements';
+    skuBlock.innerHTML='';grid.innerHTML='';setStickyEmpty('Crown too small');return;
+  }
+  const picked=bt_largest(targetL,targetW);
+  const neededH=flueH+5;
+  const chosenH=picked?bt_nextHeight(finish,neededH):null;
+  if(!picked||chosenH==null){
+    banner.className='successBanner warn';
+    icon.className='successIcon warn';icon.textContent='!';
+    txt.className='successTxt warn';txt.textContent='No standard Big Top candidate -- verify dimensions and options';
+    skuBlock.innerHTML='';
+    grid.innerHTML=makeStatCard('Crown',crownL+'" \u00d7 '+crownW+'"','')
+      +makeStatCard('Max target',targetL.toFixed(1)+'" \u00d7 '+targetW.toFixed(1)+'"','')
+      +makeStatCard('Height needed',neededH.toFixed(1)+'"','')
+      +makeStatCard('Finish',btFinishLbl(finish),'');
+    customCard.style.display='';
+    document.getElementById('bt-customTxt').innerHTML=
+      'Crown max target is '+targetL.toFixed(1)+'" \u00d7 '+targetW.toFixed(1)+'" -- no standard option matched the footprint and requested height. Contact your HY-C distributor to review the measurements and custom options.<br><br><b>Custom limits:</b> Copper/SS max 40W \u00d7 88L \u00b7 Black max 40W \u00d7 96L';
+    setStickyEmpty('Custom Big Top -- no standard size');return;
+  }
+  const stdSku=picked.sku?.[finish]?.[chosenH]??null;
+  let hingeSku=null;
+  if(hingeRec){const hh=bt_nextHeight('hinged',neededH);if(hh!=null)hingeSku=picked.sku?.hinged?.[hh]??null;}
+  const[tL,tW]=normLW(targetL,targetW);
+  const[rL,rW]=normLW(picked.st[0],picked.st[1]);
+  const dL=+(tL-rL).toFixed(2),dW=+(tW-rW).toFixed(2);
+  const risky=(dL>=4)||(dW>=4);
+  banner.className='successBanner';
+  icon.className='successIcon';icon.textContent='&#10003;';
+  txt.className='successTxt';
+  txt.textContent='Catalog candidate -- '+picked.st[0]+'\u00d7'+picked.st[1]+' cap, '+chosenH+'" height';
+  let skuHtml=stdSku?makeSkuLine(btFinishLbl(finish)+' -- Standard SKU',stdSku)
+    :'<div style="color:var(--muted);font-size:13px;">SKU not found -- verify with distributor</div>';
+  if(hingeRec){
+    skuHtml+=hingeSku?makeSkuLine('Hinged BTH -- SS only',hingeSku)
+      :'<div style="color:var(--muted);font-size:13px;padding:6px 0;">Hinged option not available for this size/height</div>';
+  }
+  skuBlock.innerHTML=skuHtml;
+  grid.innerHTML=makeStatCard('Cap size',picked.st[0]+'\u00d7'+picked.st[1],'mono')
+    +makeStatCard('Cap height',chosenH+'"','')
+    +makeStatCard('Finish',btFinishLbl(finish),'')
+    +makeStatCard('Leg kit','N/A -- Crown mount','');
+  trainCard.style.display='';
+  document.getElementById('bt-trainingTxt').innerHTML=
+    '<b>How we got here:</b> Crown '+crownL+'" \u00d7 '+crownW+'" \u2192 subtract 4" from each overall dimension (2" per side) \u2192 max screen target '+targetL.toFixed(1)+'" \u00d7 '+targetW.toFixed(1)+'". Largest catalog size that fits: '+picked.st[0]+'\u00d7'+picked.st[1]+'. Height: '+flueH+'" + 5" = '+neededH.toFixed(1)+'" minimum \u2192 rounds up to '+chosenH+'" catalog height.';
+  warnCard.style.display='';
+  document.getElementById('bt-warnTxt').textContent=
+    'Verify fit before ordering. Check that every flue falls inside the screen footprint in the actual mounting position. The 2-inch-per-side screen-sizing rule does not establish mounting-hole setback. Verify the mounting conditions separately.'
+    + (risky?' This candidate is noticeably smaller than the maximum screen target.':'');
+  if(stdSku)setStickyResult(picked.st[0]+'\u00d7'+picked.st[1]+' Big Top \u00b7 '+chosenH+'"',stdSku);
+  else setStickyEmpty('Verify SKU with distributor');
+}
+
+function fullReset(){
+  document.querySelectorAll('input[inputmode="decimal"]').forEach(el=>el.value='');
+  document.querySelectorAll('input[type="checkbox"]').forEach(el=>el.checked=false);
+  state.family='dk';state.shape='rect';state.dkFinish='ss_u';state.btFinish='stainless';state.lastSku=null;
+  document.getElementById('btn-dk').classList.add('selected');
+  document.getElementById('btn-bt').classList.remove('selected');
+  document.getElementById('btn-rect').classList.add('selected');
+  document.getElementById('btn-round_slip').classList.remove('selected');
+  document.getElementById('btn-round_bolt').classList.remove('selected');
+  document.querySelectorAll('#screen-dk2 .finishCard').forEach((c,i)=>c.classList.toggle('selected',i===0));
+  document.querySelectorAll('#screen-bt3 .finishCard').forEach((c,i)=>c.classList.toggle('selected',i===0));
+  document.getElementById('dk-meshNote').textContent='Default: 3/4" mesh (standard for most installs)';
+  bt_updateCrownMath();bt_updateHeightMath();
+  selectShape('rect');
+  setStickyEmpty('Select cap type to begin');
+  showScreen(0);
+}
+document.getElementById('resetBtn').addEventListener('click',fullReset);
+
+function getJobFields(){
+  const jobEl=document.getElementById(state.family==='bt'?'bt-jobName':'jobName');
+  const techEl=document.getElementById(state.family==='bt'?'bt-techName':'techName');
+  const refEl=document.getElementById(state.family==='bt'?'bt-jobRef':'jobRef');
+  return{
+    job:(jobEl&&jobEl.value.trim())||'',
+    tech:(techEl&&techEl.value.trim())||'',
+    ref:(refEl&&refEl.value.trim())||''
+  };
+}
+
+function buildSummaryLines(){
+  const isDK=state.family==='dk';
+  const jf=getJobFields();
+  const lines=[];
+  if(jf.job)lines.push('Job: '+jf.job);
+  if(jf.tech)lines.push('Technician: '+jf.tech);
+  if(jf.ref)lines.push('Ref: '+jf.ref);
+  lines.push('');
+  lines.push('Tool: HY-GUARD EXCLUSION Chimney Cap Selector');
+  lines.push('Mode: '+(isDK?'Draft King Single Flue':'Draft King Multi-Flue Crown Mount'));
+  lines.push('');
+  if(isDK){
+    lines.push('Shape: '+state.shape.replace('_',' '));
+    lines.push('Finish: '+finishLbl(state.dkFinish));
+    const mesh=document.getElementById('dk-caCode').checked?'5/8"':'3/4"';
+    lines.push('Mesh: '+mesh);
+    const tH=document.getElementById('dk-tileHeight').value.trim();
+    if(tH)lines.push('Tile height above crown: '+tH+'"');
+  }else{
+    const cL=document.getElementById('bt-crownL').value.trim();
+    const cW=document.getElementById('bt-crownW').value.trim();
+    const fH=document.getElementById('bt-flueH').value.trim();
+    if(cL&&cW)lines.push('Crown: '+cL+'" \u00d7 '+cW+'"');
+    if(fH)lines.push('Flue height above crown: '+fH+'"');
+    lines.push('Finish: '+btFinishLbl(state.btFinish));
+  }
+  lines.push('');
+  const sku=state.lastSku||'--';
+  lines.push('SKU: '+sku);
+  const capNameEl=isDK?document.getElementById('dk-successTxt'):document.getElementById('bt-successTxt');
+  if(capNameEl)lines.push('Result: '+capNameEl.textContent.trim());
+  return lines.join('\n');
+}
+
+function copySummaryText(){
+  navigator.clipboard.writeText(buildSummaryLines()).then(()=>{
+    const isDK=state.family==='dk';
+    const el=isDK?document.getElementById('dk-successTxt'):document.getElementById('bt-successTxt');
+    if(el){const orig=el.textContent;el.textContent='Summary copied!';setTimeout(()=>el.textContent=orig,1500);}
+  });
+}
+
+function openPDF(){
+  const isDK=state.family==='dk';
+  const jf=getJobFields();
+  const sku=state.lastSku||'--';
+  const dt=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  const resultTxt=isDK
+    ?document.getElementById('dk-successTxt').textContent
+    :document.getElementById('bt-successTxt').textContent;
+  const trainingTxt=isDK
+    ?(document.getElementById('dk-trainingTxt')&&document.getElementById('dk-trainingTxt').innerHTML)||''
+    :(document.getElementById('bt-trainingTxt')&&document.getElementById('bt-trainingTxt').innerHTML)||'';
+  const legTxt=isDK&&document.getElementById('dk-legCard').style.display!=='none'
+    ?(document.getElementById('dk-legTxt')&&document.getElementById('dk-legTxt').innerHTML)||''
+    :'';
+  const warnTxt=!isDK&&document.getElementById('bt-warnCard').style.display!=='none'
+    ?(document.getElementById('bt-warnTxt')&&document.getElementById('bt-warnTxt').innerHTML)||''
+    :'';
+
+  const s='<!doctype html><html><head><meta charset="utf-8"/><title>HY-C Cap Job Report</title>'
+    +''
+    +'<style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:Montserrat,system-ui;background:#f4f4f4;padding:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
+    +'.pg{max-width:560px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.12);}'
+    +'@media print{body{background:#fff!important;padding:0!important;}.pg{box-shadow:none!important;}.np{display:none!important;}}'
+    +'.hdr{background:#262626;padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-start;}'
+    +'.brand{font-weight:900;font-size:13px;color:#fff;}'
+    +'.sub{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:2px;}'
+    +'.meta{text-align:right;font-size:11px;color:rgba(255,255,255,.55);}'
+    +'.job-name{font-weight:800;font-size:12px;color:#fff;margin-top:3px;}'
+    +'.sku-bar{background:#e22927;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;}'
+    +'.sku-lbl{font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.60);margin-bottom:3px;}'
+    +'.sku-val{font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;font-family:monospace;}'
+    +'.body{padding:16px 18px;}'
+    +'.kv{display:grid;grid-template-columns:120px 1fr;gap:6px;padding:7px 0;border-top:1px dashed #e4e4e4;}'
+    +'.k{font-size:11px;color:#5a5a5a;font-weight:700;padding-top:1px;}'
+    +'.v{font-size:12px;font-weight:800;color:#262626;}'
+    +'.card{background:#f9f9f9;border:1px solid #e4e4e4;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:12px;line-height:1.5;color:#3e3e40;}'
+    +'.footer{background:#f9f9f9;border-top:1px solid #e4e4e4;padding:10px 18px;display:flex;justify-content:space-between;font-size:10px;color:#5a5a5a;}'
+    +'</style></head><body><div class="pg">'
+    +'<div class="hdr"><div><div class="brand">HY-GUARD EXCLUSION&#174; Chimney Cap</div><div class="sub">Cap Selector &middot; Job Report</div></div>'
+    +'<div class="meta"><div>'+dt+'</div>'+(jf.job?'<div class="job-name">'+jf.job+'</div>':'')+'</div></div>'
+    +'<div class="sku-bar"><div><div class="sku-lbl">Catalog SKU</div><div class="sku-val">'+sku+'</div></div>'
+    +'<div style="font-size:11px;color:rgba(255,255,255,.7);">'+(isDK?'Single Flue':'Multi-Flue Crown Mount')+'</div></div>'
+    +'<div class="body">'
+    +'<div class="kv"><div class="k">Result</div><div class="v">'+resultTxt+'</div></div>'
+    +(jf.tech?'<div class="kv"><div class="k">Technician</div><div class="v">'+jf.tech+'</div></div>':'')
+    +(jf.ref?'<div class="kv"><div class="k">Work order</div><div class="v">'+jf.ref+'</div></div>':'')
+    +(isDK
+      ?'<div class="kv"><div class="k">Shape</div><div class="v">'+state.shape.replace('_',' ')+'</div></div>'
+       +'<div class="kv"><div class="k">Finish</div><div class="v">'+finishLbl(state.dkFinish)+'</div></div>'
+       +'<div class="kv"><div class="k">Mesh</div><div class="v">'+(document.getElementById('dk-caCode').checked?'5/8"':'3/4"')+'</div></div>'
+       +'<div class="kv"><div class="k">Tile above crown</div><div class="v">'+(document.getElementById('dk-tileHeight').value.trim()||'--')+'"</div></div>'
+      :'<div class="kv"><div class="k">Crown</div><div class="v">'+(document.getElementById('bt-crownL').value||'--')+'" \u00d7 '+(document.getElementById('bt-crownW').value||'--')+'"</div></div>'
+       +'<div class="kv"><div class="k">Flue height</div><div class="v">'+(document.getElementById('bt-flueH').value||'--')+'" above crown</div></div>'
+       +'<div class="kv"><div class="k">Finish</div><div class="v">'+btFinishLbl(state.btFinish)+'</div></div>'
+    )
+    +(trainingTxt?'<div class="card">'+trainingTxt+'</div>':'')
+    +(legTxt?'<div class="card" style="border-color:#fde68a;background:#fefce8;">'+legTxt+'</div>':'')
+    +(warnTxt?'<div class="card" style="border-color:#fde68a;background:#fefce8;">'+warnTxt+'</div>':'')
+    +'</div>'
+    +'<div class="footer"><div><strong>HY-C&#174; Company</strong> &middot; HY-GUARD EXCLUSION&#174;</div><div>hy-c.com &middot; 800-325-7076</div></div>'
+    +'<div class="np" style="padding:12px 18px;text-align:center;border-top:1px solid #e4e4e4;">'
+    +'<button onclick="window.print()" style="background:#e22927;color:#fff;border:none;border-radius:6px;padding:10px 26px;font-family:Montserrat,system-ui;font-weight:700;font-size:13px;cursor:pointer;">Print / Save as PDF</button>'
+    +'</div>'
+    +'</div></body></html>';
+
+  const w=window.open('','_blank');
+  if(w){w.document.open();w.document.write(s);w.document.close();}
+  else{alert('Please allow pop-ups for this page, then tap Print / PDF again.');}
+}
+setStickyEmpty('Select cap type to begin');
+updateProgress();
+
+
+
+</script>
+<script src="../../assets/job.js"></script>
+<script src="../../assets/tool.js"></script>
+</body>
+</html>
