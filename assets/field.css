@@ -183,6 +183,7 @@ html[data-theme=dark] .hg-hub,body.hg-hub[data-theme=dark]{
   --hg-landing-rule:#69403f;
 }
 .hg-hub .hg-intro{
+  max-width:none;
   margin:clamp(14px,2.8vw,28px) 0 14px;
   padding:clamp(23px,4.8vw,50px) clamp(20px,4vw,42px);
   border-radius:var(--hg-radius);
@@ -228,3 +229,5 @@ html[data-theme=dark] .hg-hub,body.hg-hub[data-theme=dark]{
 @media(max-width:540px){
   .hg-hub .hg-intro::after{opacity:.45}
 }
+
+html[data-theme=dark] .hg-theme .hg-theme-moon,html:not([data-theme=dark]) .hg-theme .hg-theme-sun{display:none}

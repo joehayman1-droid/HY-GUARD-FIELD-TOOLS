@@ -370,7 +370,7 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
 <body data-theme="light" data-hg-tool="pest">
 <header class="hg-nav hg-toolnav"><div class="hg-mast hg-shell">
  <a class="hg-brand" href="../../" aria-label="HY-GUARD EXCLUSION Field Tools home"><img class="hg-logo" src="../../assets/hyguard-logo.png" width="642" height="169" alt="HY-GUARD EXCLUSION® — A HY-C Company"></a>
- <button class="hg-theme" id="themeBtn" type="button" aria-label="Toggle light or dark appearance"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span id="themeLabel">Light</span></button>
+ <button class="hg-theme" id="themeBtn" type="button" aria-label="Switch to dark mode"><svg class="hg-icon hg-theme-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15a8.6 8.6 0 0 1-11.6-11.5 8.6 8.6 0 1 0 11.6 11.5Z"/></svg><svg class="hg-icon hg-theme-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span id="themeLabel">Dark</span></button>
  </div><div class="hg-navrail"><nav class="hg-shell" aria-label="Field Tools navigation"><a href="../../">All tools</a><a href="../../tools/chimney-caps/">Chimney Caps</a><a aria-current="page" href="../../tools/pest-blok/">Pest Blok</a><a href="../../#job">Job Summary</a></nav></div></header>
 
 <section class="hg-toolintro hg-shell"><div class="hg-heading"><span class="hg-heading-icon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5h3.2l2.2-8h3.5l2.2 8h2.7l2.2-8h3M2.5 20h19"/></svg></span><div><p class="hg-kicker">Metal panel fit</p><h1>Pest Blok</h1><p class="hg-deck">Identify the panel profile, then calculate part numbers and pack counts.</p></div></div><div class="topActions hg-utilities">
@@ -691,7 +691,7 @@ document.querySelectorAll('.tabBtn').forEach(btn=>{
 // THEME
 setTheme(localStorage.getItem('hgx-field-theme')||'light');
 $('themeBtn').addEventListener('click',()=>setTheme(body.dataset.theme==='dark'?'light':'dark'));
-function setTheme(t){body.dataset.theme=t;document.documentElement.dataset.theme=t;$('themeLabel').textContent=t==='dark'?'Dark':'Light';localStorage.setItem('hgx-field-theme',t);}
+function setTheme(t){body.dataset.theme=t;document.documentElement.dataset.theme=t;const next=t==='dark'?'Light':'Dark';$('themeLabel').textContent=next;$('themeBtn').setAttribute('aria-label','Switch to '+next.toLowerCase()+' mode');localStorage.setItem('hgx-field-theme',t);}
 
 // PRINT / RESET
 $('printBtn').addEventListener('click',()=>window.print());
