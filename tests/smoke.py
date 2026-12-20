@@ -16,6 +16,9 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('HGX_CHROMIUM'),args=['--no-sandbox'])
     ctx=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
     errors=[]
+    # Test the file handoff contract; the OS share sheet is checked on a phone.
+    ctx.add_init_script("""Object.defineProperty(navigator,'canShare',{value:(o)=>o.files?.[0]?.type==='application/pdf'});
+        Object.defineProperty(navigator,'share',{value:async(o)=>{document.documentElement.dataset.testSharedPdf=o.files?.[0]?.name||'';}});""")
     page=ctx.new_page()
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(base)
@@ -88,6 +91,24 @@ with sync_playwright() as pw:
     page.goto(base+'index.html')
     expect(page.locator('#job-title-input')).to_have_value('Test work order')
     expect(page.locator('#job-photos img')).to_have_count(1)
+    # Export without network access or a browser print dialog.
+    page.locator('#print-job').click()
+    expect(page.locator('#job-pdf-actions')).to_be_visible()
+    expect(page.locator('#job-status')).to_have_text('PDF ready.')
+    page.locator('#share-job-pdf').click()
+    expect(page.locator('html')).to_have_attribute('data-test-shared-pdf','HY-GUARD-Job-Summary.pdf')
+    with page.expect_download() as pdf_event:
+        page.locator('#download-job-pdf').click()
+    output=Path('/tmp/hgx-job-summary-test.pdf')
+    pdf_event.value.save_as(output)
+    assert output.read_bytes().startswith(b'%PDF-')
+    from subprocess import check_output
+    pdf_text=check_output(['pdftotext',str(output),'-'],text=True)
+    for val in ['Test work order','PBSABF30B','BT1319','Job photo']:
+        assert val in pdf_text, (val,pdf_text)
+    assert len(check_output(['pdfimages','-list',str(output)],text=True).splitlines()) >= 4
+    page.locator('#job-title-input').fill('New reference')
+    expect(page.locator('#job-pdf-actions')).to_be_hidden()
     page.locator('.hg-tools a[href="tools/pest-blok/"]').click()
     expect(page.locator('#pb-panelGrid')).to_be_visible()
     page.get_by_role('link',name='All tools').click()

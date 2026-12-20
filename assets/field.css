@@ -156,3 +156,10 @@ html[data-theme=dark],body[data-theme=dark]{
 }
 .hg-nav .hg-brand,.hg-toolnav .hg-brand{padding:0}
 [data-hg-tool] .stickyResult:has(.skuDisplay.empty){display:none}
+
+.hg-export{margin-top:12px;padding:13px 15px;border:1px solid var(--hg-rule);border-radius:var(--hg-control);background:var(--hg-layer)}
+.hg-export[hidden],.hg-export button[hidden]{display:none}
+.hg-export p{margin:3px 0 8px;font-size:14px;color:var(--hg-soft)}
+.hg-export-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.hg-export-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--hg-ink);text-underline-offset:3px}
+@media print{.hg-export{display:none!important}}
