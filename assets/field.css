@@ -170,3 +170,61 @@ html[data-theme=dark],body[data-theme=dark]{
 .hg-coming p{margin:0;color:var(--hg-soft);font-size:14px}
 .hg-coming .hg-overline{font-size:11px}
 @media print{.hg-coming{display:none!important}}
+
+/* Landing page only: keep the official lockup on white and the tools unchanged. */
+.hg-hub{
+  --hg-landing-accent:#b91e1d;
+  --hg-landing-tint:#fbeeed;
+  --hg-landing-rule:#efcecb;
+}
+html[data-theme=dark] .hg-hub,body.hg-hub[data-theme=dark]{
+  --hg-landing-accent:#ffaba5;
+  --hg-landing-tint:#3a2525;
+  --hg-landing-rule:#69403f;
+}
+.hg-hub .hg-intro{
+  margin:clamp(14px,2.8vw,28px) 0 14px;
+  padding:clamp(23px,4.8vw,50px) clamp(20px,4vw,42px);
+  border-radius:var(--hg-radius);
+  border-inline-start:4px solid var(--hg-brand-red);
+  background:#282323;
+  background-image:linear-gradient(112deg,#242222 12%,#392525 62%,#772d2b 100%);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  box-shadow:var(--hg-shadow);
+}
+.hg-hub .hg-intro::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 0 50%;
+  pointer-events:none;
+  background:repeating-linear-gradient(128deg,transparent 0 26px,#ffffff15 26px 27px,transparent 27px 31px);
+  mask-image:linear-gradient(90deg,transparent,#000);
+}
+.hg-hub .hg-intro .hg-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#ffd8d4;
+  text-transform:uppercase;
+}
+.hg-hub .hg-intro .hg-kicker::before{
+  content:"";
+  width:16px;
+  height:2px;
+  background:#ff9a93;
+}
+.hg-hub .hg-intro h1{color:#fff;margin:8px 0}
+.hg-hub .hg-intro .hg-heading .hg-deck{color:#f1e8e7;max-width:52ch}
+.hg-hub .hg-tools .hg-toolicon{
+  color:var(--hg-landing-accent);
+  background:var(--hg-landing-tint);
+  border-color:var(--hg-landing-rule);
+}
+.hg-hub .hg-tools .hg-overline,.hg-hub .hg-tools .hg-toolgo{color:var(--hg-landing-accent)}
+.hg-hub .hg-tools .hg-tool:hover{border-color:var(--hg-landing-accent)}
+@media(max-width:540px){
+  .hg-hub .hg-intro::after{opacity:.45}
+}
