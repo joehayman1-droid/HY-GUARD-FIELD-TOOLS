@@ -22,11 +22,23 @@ with sync_playwright() as pw:
     expect(page.get_by_role('heading',name='Get the fit right.')).to_be_visible()
     expect(page.locator('#offline-status')).to_have_text('Core tools cached on this device.',timeout=15000)
     assert page.locator('.hg-logo').evaluate('(logo) => logo.complete && logo.naturalWidth === 642')
-    page.screenshot(path='/tmp/hgx-home-mobile.png', full_page=True)
+    expect(page.locator('.hg-tools h2')).to_have_text(['Chimney Caps','Pest Blok'])
+    expect(page.locator('.hg-navrail a')).to_have_text(['All tools','Chimney Caps','Pest Blok','Job Summary'])
+    header_logo_width=page.locator('.hg-logo').evaluate('(logo)=>logo.getBoundingClientRect().width')
+    base_font=page.locator('body').evaluate('(body)=>getComputedStyle(body).fontFamily')
+    page.locator('#hg-home-theme').click()
+    expect(page.locator('html')).to_have_attribute('data-theme','dark')
+    page.screenshot(path='/tmp/hgx-home-mobile-dark.png', full_page=True)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    page.get_by_role('link',name=re.compile('Pest Blok')).click()
+    page.locator('.hg-tools a[href="tools/pest-blok/"]').click()
     expect(page.locator('.hg-toolnav .hg-logo')).to_be_visible()
     assert page.locator('.hg-logo').evaluate('(logo) => logo.complete && logo.naturalWidth === 642')
+    expect(page.locator('html')).to_have_attribute('data-theme','dark')
+    page.locator('#themeBtn').click()
+    expect(page.locator('html')).to_have_attribute('data-theme','light')
+    assert page.locator('.hg-logo').evaluate('(logo)=>logo.getBoundingClientRect().width')==header_logo_width
+    assert page.locator('body').evaluate('(body)=>getComputedStyle(body).fontFamily')==base_font
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path='/tmp/hgx-pest-mobile.png')
     page.locator('#pb-panelGrid [data-panel="ag"]').click()
     page.locator('#pb-edgeRow [data-edge="both"]').click()
@@ -36,9 +48,13 @@ with sync_playwright() as pw:
     page.get_by_role('button',name='Add to Job Summary').click()
     expect(page.get_by_role('link',name='View summary')).to_be_visible()
     page.get_by_role('link',name='All tools').click()
-    page.get_by_role('link',name=re.compile('Chimney Caps')).click()
+    page.locator('.hg-tools a[href="tools/chimney-caps/"]').click()
     expect(page.locator('.hg-toolnav .hg-logo')).to_be_visible()
     assert page.locator('.hg-logo').evaluate('(logo) => logo.complete && logo.naturalWidth === 642')
+    expect(page.locator('html')).to_have_attribute('data-theme','light')
+    assert page.locator('.hg-logo').evaluate('(logo)=>logo.getBoundingClientRect().width')==header_logo_width
+    assert page.locator('body').evaluate('(body)=>getComputedStyle(body).fontFamily')==base_font
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path='/tmp/hgx-cap-mobile.png')
     # Confirm edge and fractional values through the input screen.
     page.locator('#btn-bt').click()
@@ -72,10 +88,10 @@ with sync_playwright() as pw:
     page.goto(base+'index.html')
     expect(page.locator('#job-title-input')).to_have_value('Test work order')
     expect(page.locator('#job-photos img')).to_have_count(1)
-    page.get_by_role('link',name=re.compile('Pest Blok')).click()
+    page.locator('.hg-tools a[href="tools/pest-blok/"]').click()
     expect(page.locator('#pb-panelGrid')).to_be_visible()
     page.get_by_role('link',name='All tools').click()
-    page.get_by_role('link',name=re.compile('Chimney Caps')).click()
+    page.locator('.hg-tools a[href="tools/chimney-caps/"]').click()
     expect(page.locator('#btn-bt')).to_be_visible()
     assert errors==[],errors
     # Desktop shell must also remain within the viewport.

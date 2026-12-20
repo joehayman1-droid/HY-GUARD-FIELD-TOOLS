@@ -481,70 +481,41 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body data-theme="light" data-hg-tool="chimney">
-<header class="hg-nav hg-toolnav"><a class="hg-brand" href="../../"><img class="hg-logo" src="../../assets/hyguard-logo.png" width="642" height="169" alt="HY-GUARD EXCLUSION® — A HY-C Company"></a><nav aria-label="Field Tools navigation"><a href="../../">All tools</a><a href="../../#job">Job Summary</a></nav></header>
+<header class="hg-nav hg-toolnav"><div class="hg-mast hg-shell">
+ <a class="hg-brand" href="../../" aria-label="HY-GUARD EXCLUSION Field Tools home"><img class="hg-logo" src="../../assets/hyguard-logo.png" width="642" height="169" alt="HY-GUARD EXCLUSION® — A HY-C Company"></a>
+ <button class="hg-theme" id="themeBtn" type="button" aria-label="Toggle light or dark appearance"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span id="themeTxt">Light</span></button>
+ </div><div class="hg-navrail"><nav class="hg-shell" aria-label="Field Tools navigation"><a href="../../">All tools</a><a aria-current="page" href="../../tools/chimney-caps/">Chimney Caps</a><a href="../../tools/pest-blok/">Pest Blok</a><a href="../../#job">Job Summary</a></nav></div></header>
 
-<div class="annoStrip">HY-C® Company &nbsp;·&nbsp; Made in the USA &nbsp;·&nbsp; Questions? Call <strong>800-325-7076</strong></div>
-
-<div class="topbar">
-  <div class="topbarInner">
-    <div class="brand">
-      <div class="logoBadge"><img src="../../assets/hyguard-logo.png" alt="HY-GUARD EXCLUSION logo" style="height:32px;width:auto;"/></div>
-      <div class="brandDivider"></div>
-      <div>
-        <div class="brandPrimary">Chimney Cap Selector</div>
-        <div class="brandSub">HY-GUARD EXCLUSION®</div>
-      </div>
-    </div>
-    <div class="topActions">
-      <button class="tbBtn" id="printBtn" type="button" onclick="window.print()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+<section class="hg-toolintro hg-shell"><div class="hg-heading"><span class="hg-heading-icon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 7 5h10l4.5 4.5zM5 10v7m14-7v7M8.5 10v7m3.5-7v7m3.5-7v7M3.5 17.5h17V21h-17z"/></svg></span><div><p class="hg-kicker">Chimney cap fit</p><h1>Chimney Caps</h1><p class="hg-deck">Measure the flue or crown to check Draft King® and Big Top catalog fit.</p></div></div><div class="topActions hg-utilities">
+      <button class="tbBtn" id="printBtn" aria-label="Print" type="button" onclick="window.print()">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         <span class="tbBtnTxt"> Print</span>
       </button>
-      <button class="tbBtn" id="themeBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <span class="tbBtnTxt" id="themeTxt"> Light</span>
-      </button>
-      <button class="tbBtn" id="resetBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+      
+      <button class="tbBtn" id="resetBtn" aria-label="Reset calculator" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
         <span class="tbBtnTxt"> Reset</span>
       </button>
-    </div>
-  </div>
-</div>
-
-<div style="background:var(--navy);padding:16px 20px 0;">
-  <div style="max-width:700px;margin:0 auto;">
-    <div style="font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px;">Nuisance Wildlife Control Tool</div>
-    <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:4px;">Chimney Cap Selector</div>
-    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:14px;">Draft King® Single Flue &amp; Multi-Flue Crown Mount &nbsp;·&nbsp; Exact SKU instantly</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-      <div style="background:var(--red);color:#fff;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:4px;padding:3px 8px;">Draft King® Series</div>
-      <div style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.80);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:4px;padding:3px 8px;">Works Offline</div>
-      <div style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.80);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:4px;padding:3px 8px;">Made in USA</div>
-    </div>
-    <div class="wizPips" id="progressPips"></div>
-    <div class="wizStepTxt" id="progressTxt"></div>
-  </div>
-</div>
-
-<div class="wizWrap">
+    </div></section>
+<div class="wizWrap" role="main" aria-label="Chimney cap calculator">
+<div class="hg-progress"><div class="wizPips" id="progressPips"></div><div class="wizStepTxt" id="progressTxt"></div></div>
 
   <div class="wizScreen active" id="screen-0">
     <div class="wizQ">What type of chimney cap?</div>
     <div class="wizSub">Select the cap family that matches this job</div>
-    <div class="tipBox"><div class="tipIcon">&#128161;</div><div class="tipTxt"><b>New tech tip:</b> Single flue = one tile sticking up above the crown. Big Top = crown-mounted cap that can cover more than one flue. Confirm system type and manufacturer restrictions before sizing.</div></div>
-    <div class="selBtn selected" id="btn-dk" onclick="selectFamily('dk')"><div class="selBtnIcon">&#127968;</div><div><div class="selBtnMain">Draft King&#174; Single Flue</div><div class="selBtnHint">Slip-in or bolt-on &middot; fits over one flue tile</div></div></div>
-    <div class="selBtn" id="btn-bt" onclick="selectFamily('bt')"><div class="selBtnIcon">&#127963;</div><div><div class="selBtnMain">Draft King&#174; Multi-Flue Crown Mount</div><div class="selBtnHint">Covers the whole crown &middot; Big Top series</div></div></div>
+    <div class="tipBox"><div class="tipIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div><div class="tipTxt"><b>New tech tip:</b> Single flue = one tile sticking up above the crown. Big Top = crown-mounted cap that can cover more than one flue. Confirm system type and manufacturer restrictions before sizing.</div></div>
+    <div class="selBtn selected" id="btn-dk" onclick="selectFamily('dk')"><div class="selBtnIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 7 5h10l4.5 4.5zM5 10v7m14-7v7M8.5 10v7m3.5-7v7m3.5-7v7M3.5 17.5h17V21h-17z"/></svg></div><div><div class="selBtnMain">Draft King&#174; Single Flue</div><div class="selBtnHint">Slip-in or bolt-on &middot; fits over one flue tile</div></div></div>
+    <div class="selBtn" id="btn-bt" onclick="selectFamily('bt')"><div class="selBtnIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5 6 5h12l3.5 3.5zM4.5 9v7m15-7v7M8 9v7m4-7v7m4-7v7M3 16.5h18V20H3z"/></svg></div><div><div class="selBtnMain">Draft King&#174; Multi-Flue Crown Mount</div><div class="selBtnHint">Covers the whole crown &middot; Big Top series</div></div></div>
     <div class="wizNav" style="margin-top:8px;"><button class="btnRed" onclick="goNext()">Next &#8594;</button></div>
   </div>
 
   <div class="wizScreen" id="screen-dk1">
     <div class="wizQ">Flue tile shape?</div>
     <div class="wizSub">Look at the top of the flue tile opening</div>
-    <div class="tipBox"><div class="tipIcon">&#128161;</div><div class="tipTxt"><b>Not sure?</b> Most residential chimneys have rectangular clay tile flues. Round flues are typically prefab fireplaces or metal-lined chimneys.</div></div>
-    <div class="selBtn selected" id="btn-rect" onclick="selectShape('rect')"><div class="selBtnIcon">&#9633;</div><div><div class="selBtnMain">Rectangular / Square</div><div class="selBtnHint">Most common &middot; clay tile &middot; has corners</div></div></div>
-    <div class="selBtn" id="btn-round_slip" onclick="selectShape('round_slip')"><div class="selBtnIcon">&#9711;</div><div><div class="selBtnMain">Round &mdash; Slip-In</div><div class="selBtnHint">Cap slides inside the round flue opening</div></div></div>
-    <div class="selBtn" id="btn-round_bolt" onclick="selectShape('round_bolt')"><div class="selBtnIcon">&#128280;</div><div><div class="selBtnMain">Round &mdash; Bolt-On</div><div class="selBtnHint">Cap clamps to the outside of the round flue</div></div></div>
+    <div class="tipBox"><div class="tipIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div><div class="tipTxt"><b>Not sure?</b> Most residential chimneys have rectangular clay tile flues. Round flues are typically prefab fireplaces or metal-lined chimneys.</div></div>
+    <div class="selBtn selected" id="btn-rect" onclick="selectShape('rect')"><div class="selBtnIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="1"/></svg></div><div><div class="selBtnMain">Rectangular / Square</div><div class="selBtnHint">Most common &middot; clay tile &middot; has corners</div></div></div>
+    <div class="selBtn" id="btn-round_slip" onclick="selectShape('round_slip')"><div class="selBtnIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></div><div><div class="selBtnMain">Round &mdash; Slip-In</div><div class="selBtnHint">Cap slides inside the round flue opening</div></div></div>
+    <div class="selBtn" id="btn-round_bolt" onclick="selectShape('round_bolt')"><div class="selBtnIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M2 12h6m8 0h6"/></svg></div><div><div class="selBtnMain">Round &mdash; Bolt-On</div><div class="selBtnHint">Cap clamps to the outside of the round flue</div></div></div>
     <div class="wizNav"><button class="btnRed" onclick="goNext()">Next &#8594;</button><button class="btnBack" onclick="goBack()">&#8592; Back</button></div>
   </div>
 
@@ -649,7 +620,7 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
   <div class="wizScreen" id="screen-bt1">
     <div class="wizQ">Measure the chimney crown</div>
     <div class="wizSub">Outside edge of crown to outside edge &mdash; the full concrete slab</div>
-    <div class="tipBox"><div class="tipIcon">&#128161;</div><div class="tipTxt"><b>New tech tip:</b> Measure the full crown &mdash; the flat concrete top &mdash; not just the flue tiles. Outside edge to outside edge on both dimensions.</div></div>
+    <div class="tipBox"><div class="tipIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div><div class="tipTxt"><b>New tech tip:</b> Measure the full crown &mdash; the flat concrete top &mdash; not just the flue tiles. Outside edge to outside edge on both dimensions.</div></div>
     <div class="diagramCard">
       <svg width="100%" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg">
         <rect x="50" y="14" width="200" height="55" rx="3" fill="#e4e4e4" stroke="#767676" stroke-width="1.5"/>
@@ -789,7 +760,7 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
 
 
 // -- Theme --
-const THEME_KEY='hyc_chimney_v2_theme';
+const THEME_KEY='hgx-field-theme';
 function setTheme(m){
   document.body.setAttribute('data-theme',m);
   document.documentElement.setAttribute('data-theme',m);

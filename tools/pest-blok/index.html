@@ -368,59 +368,32 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body data-theme="light" data-hg-tool="pest">
-<header class="hg-nav hg-toolnav"><a class="hg-brand" href="../../"><img class="hg-logo" src="../../assets/hyguard-logo.png" width="642" height="169" alt="HY-GUARD EXCLUSION® — A HY-C Company"></a><nav aria-label="Field Tools navigation"><a href="../../">All tools</a><a href="../../#job">Job Summary</a></nav></header>
+<header class="hg-nav hg-toolnav"><div class="hg-mast hg-shell">
+ <a class="hg-brand" href="../../" aria-label="HY-GUARD EXCLUSION Field Tools home"><img class="hg-logo" src="../../assets/hyguard-logo.png" width="642" height="169" alt="HY-GUARD EXCLUSION® — A HY-C Company"></a>
+ <button class="hg-theme" id="themeBtn" type="button" aria-label="Toggle light or dark appearance"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span id="themeLabel">Light</span></button>
+ </div><div class="hg-navrail"><nav class="hg-shell" aria-label="Field Tools navigation"><a href="../../">All tools</a><a href="../../tools/chimney-caps/">Chimney Caps</a><a aria-current="page" href="../../tools/pest-blok/">Pest Blok</a><a href="../../#job">Job Summary</a></nav></div></header>
 
-<div class="annoStrip">HY-GUARD EXCLUSION® &nbsp;·&nbsp; Made in the USA &nbsp;·&nbsp; Questions? Call <strong>800-325-7076</strong></div>
-
-<div class="topbar">
-  <div class="topbarInner">
-    <div class="brand">
-      <div class="logoBadge"><img src="../../assets/hyguard-logo.png" alt="HY-GUARD EXCLUSION logo"/></div>
-      <div class="brandDivider"></div>
-      <div><div class="brandPrimary">Panel Selector Tool</div><div class="brandSub">HY-GUARD EXCLUSION®</div></div>
-    </div>
-    <div class="topActions">
-      <button class="tbBtn" id="printBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+<section class="hg-toolintro hg-shell"><div class="hg-heading"><span class="hg-heading-icon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5h3.2l2.2-8h3.5l2.2 8h2.7l2.2-8h3M2.5 20h19"/></svg></span><div><p class="hg-kicker">Metal panel fit</p><h1>Pest Blok</h1><p class="hg-deck">Identify the panel profile, then calculate part numbers and pack counts.</p></div></div><div class="topActions hg-utilities">
+      <button class="tbBtn" id="printBtn" aria-label="Print" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         Print
       </button>
-      <button class="tbBtn" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="tbBtnTxt"> PDF</span></button>
-      <button class="tbBtn" id="themeBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <span id="themeLabel">Light</span>
-      </button>
-      <button class="tbBtn" id="resetBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      <button class="tbBtn" id="pdfBtn" aria-label="Save as PDF" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="tbBtnTxt"> PDF</span></button>
+      
+      <button class="tbBtn" id="resetBtn" aria-label="Reset calculator" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         Reset
       </button>
-    </div>
-  </div>
-</div>
-
-<div class="pageHeader">
-  <div class="pageHeaderInner">
-    <div>
-      <div class="eyebrow">Nuisance Wildlife Control Tool</div>
-      <h1>HY-GUARD EXCLUSION® Panel Selector</h1>
-      <div class="tagline">Pick your panel · Get your SKU &amp; pack count instantly</div>
-    </div>
-    <div class="headerBadges">
-      <div class="hBadge red">HY-GUARD EXCLUSION®</div>
-      <div class="hBadge">Field Pilot</div>
-      <div class="hBadge">Made in USA</div>
-    </div>
-  </div>
-</div>
-
+    </div></section>
 <!-- TABS -->
 <div class="tabBar">
   <div class="tabBarInner">
-    <button class="tabBtn active" data-tab="pestblok" type="button"><span class="tabIcon">🦇</span> PestBlok™ Strips</button>
-    <button class="tabBtn" data-tab="ribblok" type="button"><span class="tabIcon">🐞</span> Rib Blok™ <span class="tabNew">NEW</span></button>
+    <button class="tabBtn active" data-tab="pestblok" type="button"><span class="tabIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5h3.2l2.2-8h3.5l2.2 8h2.7l2.2-8h3M2.5 20h19"/></svg></span> PestBlok™ Strips</button>
+    <button class="tabBtn" data-tab="ribblok" type="button"><span class="tabIcon"><svg class="hg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M6 18V9l2-3h8l2 3v9M6 10h12M9 13v2m3-2v2m3-2v2"/></svg></span> Rib Blok™</button>
   </div>
 </div>
 
-<div class="wrap">
+<div class="wrap" role="main" aria-label="Pest Blok calculator">
 
 <!-- ══════════ PESTBLOK TAB ══════════ -->
 <div class="tabPanel active" id="tab-pestblok">
@@ -560,7 +533,7 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
       <div class="card">
         <!-- Step 1 -->
         <div class="secHeader">
-          <div class="secHeaderRow"><span class="secBadgeNavy">NEW</span><span class="secBadge">Step 1</span><span class="secTitle">Select Metal Panel Profile</span></div>
+          <div class="secHeaderRow"><span class="secBadge">Step 1</span><span class="secTitle">Select Metal Panel Profile</span></div>
           <div class="secSub">Rib Blok™ is listed for these three profiles. If the panel does not match, verify its dimensions before ordering.</div>
         </div>
         <div class="secBody">
@@ -716,9 +689,9 @@ document.querySelectorAll('.tabBtn').forEach(btn=>{
 });
 
 // THEME
-setTheme(localStorage.getItem('pb_theme')||'light');
+setTheme(localStorage.getItem('hgx-field-theme')||'light');
 $('themeBtn').addEventListener('click',()=>setTheme(body.dataset.theme==='dark'?'light':'dark'));
-function setTheme(t){body.dataset.theme=t;$('themeLabel').textContent=t==='dark'?'Dark':'Light';localStorage.setItem('pb_theme',t);}
+function setTheme(t){body.dataset.theme=t;document.documentElement.dataset.theme=t;$('themeLabel').textContent=t==='dark'?'Dark':'Light';localStorage.setItem('hgx-field-theme',t);}
 
 // PRINT / RESET
 $('printBtn').addEventListener('click',()=>window.print());
@@ -956,12 +929,12 @@ function doPDF(){
   var pl=ir?'Rib Blok':'PestBlok Strips';
   var s='<!doctype html><html><head><meta charset="utf-8"/><title>HY-GUARD Order Summary</title>';
   s+='';
-  s+='<style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:Montserrat,sans-serif;background:#f4f4f4;padding:22px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.pg{max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.12);}@media print{body{background:#fff!important;padding:0!important;}.pg{box-shadow:none!important;}.np{display:none!important;}}</style></head><body><div class="pg">';
+  s+='<style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:system-ui,sans-serif;background:#f4f4f4;padding:22px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.pg{max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.12);}@media print{body{background:#fff!important;padding:0!important;}.pg{box-shadow:none!important;}.np{display:none!important;}}</style></head><body><div class="pg">';
   s+='<div style="background:#262626;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;"><div style="display:flex;align-items:center;gap:10px;">'+lTag+'<div style="width:1px;height:30px;background:rgba(255,255,255,.25);"></div><div><div style="font-weight:800;font-size:13px;color:#fff;">'+pl+'</div><div style="font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.50);">Order Summary</div></div></div><div style="text-align:right;"><div style="font-size:9px;color:rgba(255,255,255,.50);">'+dt+'</div>'+(job?'<div style="font-weight:800;font-size:12px;color:#fff;">'+esc(job)+'</div>':'')+'</div></div>';
   s+='<div style="padding:18px 20px;"><div style="font-size:8px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#5a5a5a;padding-bottom:6px;border-bottom:1px solid #e4e4e4;margin-bottom:10px;">Panel Selected</div><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">'+tTag+'<div><div style="font-weight:800;font-size:16px;color:#262626;">'+esc(pName)+'</div></div></div>';
   s+='<div style="font-size:8px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#5a5a5a;padding-bottom:6px;border-bottom:1px solid #e4e4e4;">Order Details</div><table style="width:100%;border-collapse:collapse;">'+rows+'</table></div>';
   s+='<div style="background:#f9f9f9;border-top:1px solid #e4e4e4;padding:11px 20px;display:flex;justify-content:space-between;align-items:center;"><div style="font-size:10px;color:#5a5a5a;"><strong style="color:#262626;">HY-C Company</strong> - HY-GUARD EXCLUSION</div><div style="font-size:9px;color:#5a5a5a;text-align:right;">hy-c.com - 800-325-7076<br/>St. Louis, Missouri</div></div>';
-  s+='<div class="np" style="padding:12px 20px;text-align:center;border-top:1px solid #e4e4e4;"><button onclick="window.print()" style="background:#e22927;color:#fff;border:none;border-radius:6px;padding:10px 26px;font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;cursor:pointer;">Print / Save as PDF</button></div>';
+  s+='<div class="np" style="padding:12px 20px;text-align:center;border-top:1px solid #e4e4e4;"><button onclick="window.print()" style="background:#e22927;color:#fff;border:none;border-radius:6px;padding:10px 26px;font-family:system-ui,sans-serif;font-weight:700;font-size:13px;cursor:pointer;">Print / Save as PDF</button></div>';
   s+='</div></body></html>';
   _pd=s;var w=window.open('','_blank');
   if(w){w.document.open();w.document.write(s);w.document.close();}

@@ -1,4 +1,4 @@
-const KEY='hyguard-field-pilot-v1.0.1';
+const KEY='hyguard-field-pilot-v1.1.0';
 const paths=['./','./index.html','./assets/panel-industrial-detail.jpg','./assets/hyguard-logo.png','./assets/panel-ag.jpg','./assets/panel-comm.jpg','./assets/panel-industrial.jpg','./assets/panel-ss.jpg','./assets/field.css','./assets/app-icon-192.png','./assets/app-icon-512.png','./assets/home.js','./assets/job.js','./assets/tool.js','./manifest.webmanifest','./tools/pest-blok/','./tools/pest-blok/index.html','./tools/chimney-caps/','./tools/chimney-caps/index.html'];
 const urls=paths.map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(KEY);await c.addAll(urls);await self.skipWaiting();})()));

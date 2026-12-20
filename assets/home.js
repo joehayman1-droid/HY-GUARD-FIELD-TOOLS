@@ -1,4 +1,5 @@
-(()=>{const $=id=>document.getElementById(id),J=window.HGXJob,job=$('job-title-input'),status=$('job-status');let d=J.get();
+(()=>{const themeBtn=document.getElementById('hg-home-theme'),themeLabel=document.getElementById('hg-home-theme-label');function applyTheme(t){document.documentElement.dataset.theme=t;themeLabel.textContent=t==='dark'?'Dark':'Light';themeBtn.setAttribute('aria-pressed',String(t==='dark'));}try{applyTheme(localStorage.getItem('hgx-field-theme')==='dark'?'dark':'light');}catch{applyTheme('light');}themeBtn.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(t);try{localStorage.setItem('hgx-field-theme',t);}catch{}};
+const $=id=>document.getElementById(id),J=window.HGXJob,job=$('job-title-input'),status=$('job-status');let d=J.get();
 function set(next){J.set(next);d=next;}
 function el(tag,value,className){const e=document.createElement(tag);if(value)e.textContent=value;if(className)e.className=className;return e;}
 function removeButton(text,onClick){const b=el('button',text,'hg-quiet');b.type='button';b.onclick=onClick;return b;}

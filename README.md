@@ -11,7 +11,7 @@ A separate static technician app. This pilot does not replace either live tool.
 
 ## Brand assets
 
-The original HY-GUARD EXCLUSION® lockup from the existing tools is used unmodified, always on a white background in the shared header and job printout. This pilot uses colors matched visually to that artwork (red and neutral charcoal/white), with an accessible darker red for controls. Use any newer internal brand standards received from HY-C Marketing as the source of truth before public release.
+The original HY-GUARD EXCLUSION® lockup from the existing tools is used unmodified, always on a white background in the shared header and job printout. This pilot uses colors matched visually to that artwork (logo red, white, and neutral charcoal), with an accessible darker red for controls. Chimney Caps appears first, then Pest Blok. All screens use the same shell, locally available type, SVG line icon style, and device-local appearance preference. Use any newer internal brand standards received from HY-C Marketing as the source of truth before public release.
 
 ## Preview on a computer
 
