@@ -4,14 +4,14 @@
 
 ## What is in the pilot
 
-- **Pest Blok:** the existing strip and rib insert selectors and reference images, with a shared order handoff. The saved quantity is the quantity shown on the calculator, not a separate recomputation.
+- **HY-GUARD EXCLUSION Pest Blok:** the existing strip and rib insert selectors and reference images, with a shared order handoff. The saved quantity is the quantity shown on the calculator, not a separate recomputation.
 - **Chimney Caps:** the existing Draft King and Big Top catalog paths. Big Top subtracts **4 inches from each overall crown dimension (2 inches per side)** for the screen-to-screen limit. For example, 24 × 18 in gives a 20 × 14 in maximum screen target. A displayed catalog candidate is not a fit or installation approval; verify flue coverage and mounting conditions. The screen rule is not a fastener setback.
 - **Job Summary:** optional job reference, results from either tool, and up to four compressed photos. Copy shares text; Print / Save PDF creates a branded file with photos for native sharing, printing, or downloading. The PDF is built locally and works offline when cached. The pinned jsPDF 4.2.1 distribution is bundled under its MIT license in assets/vendor. The workspace is retained locally in the browser, not transmitted to a service. Clear it before leaving a shared device.
 - **Offline:** after the home screen says the core tools are cached, subsequent opens of those routes can work without a connection. The first visit requires HTTPS or localhost. Browser policies can clear stored jobs or caches. Train with no real customer details until company privacy policy and device behavior are confirmed.
 
 ## Brand assets
 
-The original HY-GUARD EXCLUSION® lockup from the existing tools is used unmodified, always on a white background in the shared header and job printout. This pilot uses colors matched visually to that artwork (logo red, white, and neutral charcoal), with an accessible darker red for controls. Chimney Caps appears first, then Pest Blok. All screens use the same shell, locally available type, SVG line icon style, and device-local appearance preference. Use any newer internal brand standards received from HY-C Marketing as the source of truth before public release.
+The original HY-GUARD EXCLUSION® lockup from the existing tools is used unmodified, always on a white background in the shared header and job printout. This pilot uses colors matched visually to that artwork (logo red, white, and neutral charcoal), with an accessible darker red for controls. Chimney Caps appears first, then HY-GUARD EXCLUSION Pest Blok. All screens use the same shell, locally available type, SVG line icon style, and device-local appearance preference. Use any newer internal brand standards received from HY-C Marketing as the source of truth before public release.
 
 ## Preview on a computer
 

@@ -25,8 +25,8 @@ with sync_playwright() as pw:
     expect(page.get_by_role('heading',name='Get the fit right.')).to_be_visible()
     expect(page.locator('#offline-status')).to_have_text('Core tools cached on this device.',timeout=15000)
     assert page.locator('.hg-logo').evaluate('(logo) => logo.complete && logo.naturalWidth === 642')
-    expect(page.locator('.hg-tools h2')).to_have_text(['Chimney Caps','Pest Blok'])
-    expect(page.locator('.hg-navrail a')).to_have_text(['All tools','Chimney Caps','Pest Blok','Job Summary'])
+    expect(page.locator('.hg-tools h2')).to_have_text(['Chimney Caps','HY-GUARD EXCLUSION Pest Blok'])
+    expect(page.locator('.hg-navrail a')).to_have_text(['All tools','Chimney Caps','HY-GUARD EXCLUSION Pest Blok','Job Summary'])
     header_logo_width=page.locator('.hg-logo').evaluate('(logo)=>logo.getBoundingClientRect().width')
     base_font=page.locator('body').evaluate('(body)=>getComputedStyle(body).fontFamily')
     page.locator('#hg-home-theme').click()
@@ -78,6 +78,8 @@ with sync_playwright() as pw:
     page.get_by_role('button',name='Add to Job Summary').click()
     page.get_by_role('link',name='View summary').click()
     expect(page.locator('#item-count')).to_have_text('2 results')
+    expect(page.locator('#job-results')).to_contain_text('HY-GUARD EXCLUSION Pest Blok')
+    assert page.evaluate('''() => { const d=HGXJob.get(); d.items[0].tool='Pest Blok · Agricultural'; HGXJob.set(d); return HGXJob.text(HGXJob.get()).includes('HY-GUARD EXCLUSION Pest Blok'); }''')
     expect(page.locator('#job-results')).to_contain_text('PBSABF30B | 2 packs')
     expect(page.locator('#job-results')).to_contain_text('BT1319')
     expect(page.locator('#job-results')).to_contain_text('20.00" × 14.00"')
@@ -104,7 +106,7 @@ with sync_playwright() as pw:
     assert output.read_bytes().startswith(b'%PDF-')
     from subprocess import check_output
     pdf_text=check_output(['pdftotext',str(output),'-'],text=True)
-    for val in ['Test work order','PBSABF30B','BT1319','Job photo']:
+    for val in ['Test work order','HY-GUARD EXCLUSION Pest Blok','PBSABF30B','BT1319','Job photo']:
         assert val in pdf_text, (val,pdf_text)
     assert len(check_output(['pdfimages','-list',str(output)],text=True).splitlines()) >= 4
     page.locator('#job-title-input').fill('New reference')
@@ -122,5 +124,5 @@ with sync_playwright() as pw:
     assert desktop.evaluate('document.documentElement.scrollWidth <= innerWidth')
     desktop.screenshot(path='/tmp/hgx-home-desktop.png',full_page=True)
     browser.close()
-print('PASS: mobile navigation; Pest Blok both-edge quantities; Big Top decimal/fraction + candidate; shared job + photo; offline reopen of both tools; desktop shell; no uncaught JS errors.')
+print('PASS: mobile navigation; HY-GUARD EXCLUSION Pest Blok both-edge quantities; Big Top decimal/fraction + candidate; shared job + photo; offline reopen of both tools; desktop shell; no uncaught JS errors.')
 server.shutdown()

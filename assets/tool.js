@@ -10,7 +10,7 @@ if(document.body.dataset.hgTool==='pest'){
       const profile=$(p+"-panelGrid")?.querySelector('[data-selected="true"]')?.dataset.panel;
       const profiles={ag:'Agricultural',comm:'Commercial',industrial:'Industrial',ss:'Standing Seam'};
       const lines=rendered.map((r,i)=>{const tag=r.querySelector('.lineEdgeLabel')?.textContent.trim();const sku=r.querySelector('.lineSku')?.textContent.trim();const qty=r.querySelector('.packNum')?.textContent.trim();const footage=isRib?val('rb-ribCount')+' ribs':val(!$('pb-topWrap').classList.contains('hide')?(i===0?'pb-feetTop':'pb-feetBot'):'pb-feetSingle')+' ft';return tag+': '+footage+' | '+sku+' | '+qty+' pack'+(qty==='1'?'':'s');});
-      return {entry:{tool:(isRib?'Rib Blok':'Pest Blok')+' · '+(profiles[profile]||'Panel'),lines},title:val(p+'-jobName')};
+      return {entry:{tool:(isRib?'Rib Blok':'HY-GUARD EXCLUSION Pest Blok')+' · '+(profiles[profile]||'Panel'),lines},title:val(p+'-jobName')};
     });
   }
 }else{
