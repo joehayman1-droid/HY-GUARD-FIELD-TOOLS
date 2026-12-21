@@ -642,8 +642,8 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
       </svg>
     </div>
     <div class="inputPair">
-      <div class="inputGroup"><span class="inputLbl">Crown Length (in)</span><input class="bigInput" id="bt-crownL" aria-label="Outside crown length in inches" inputmode="decimal" placeholder="40"/><div class="inputNote">nearest &frac14;&quot;</div></div>
-      <div class="inputGroup"><span class="inputLbl">Crown Width (in)</span><input class="bigInput" id="bt-crownW" aria-label="Outside crown width in inches" inputmode="decimal" placeholder="30"/><div class="inputNote">nearest &frac14;&quot;</div></div>
+      <div class="inputGroup"><span class="inputLbl">Outside Crown Length (in)</span><input class="bigInput" id="bt-crownL" aria-label="Outside crown length in inches" inputmode="decimal" placeholder="40"/><div class="inputNote">nearest &frac14;&quot;</div></div>
+      <div class="inputGroup"><span class="inputLbl">Outside Crown Width (in)</span><input class="bigInput" id="bt-crownW" aria-label="Outside crown width in inches" inputmode="decimal" placeholder="30"/><div class="inputNote">nearest &frac14;&quot;</div></div>
     </div>
     <div class="mathCard">
       <div class="mathTitle">Live calculation</div>
@@ -1039,7 +1039,7 @@ function runDKSelector(){
   icon.className='successIcon';icon.textContent='&#10003;';
   txt.className='successTxt';
   txt.textContent=sku
-    ?('Match found -- '+best.cap+' cap fits your '+(isRound?L+'" dia':L+'" \u00d7 '+W+'"')+' flue')
+    ?('Catalog candidate -- '+best.cap+' cap for the entered '+(isRound?L+'" dia':L+'" \u00d7 '+W+'"')+' flue')
     :('Size found: '+best.cap+' -- that finish is not offered for this size');
   skuBlock.innerHTML=sku
     ?makeSkuLine(finishLbl(finish)+' SKU',sku)
@@ -1124,7 +1124,9 @@ function runBTSelector(){
       :'<div style="color:var(--muted);font-size:13px;padding:6px 0;">Hinged option not available for this size/height</div>';
   }
   skuBlock.innerHTML=skuHtml;
-  grid.innerHTML=makeStatCard('Cap size',picked.st[0]+'\u00d7'+picked.st[1],'mono')
+  grid.innerHTML=makeStatCard('Crown measured',crownL+'" × '+crownW+'"','')
+    +makeStatCard('Max screen-to-screen',targetL.toFixed(2)+'" × '+targetW.toFixed(2)+'"','')
+    +makeStatCard('Cap size',picked.st[0]+'\u00d7'+picked.st[1],'mono')
     +makeStatCard('Cap height',chosenH+'"','')
     +makeStatCard('Finish',btFinishLbl(finish),'')
     +makeStatCard('Leg kit','N/A -- Crown mount','');

@@ -56,8 +56,9 @@ window.HGXJobPDF = (() => {
       pdf.setDrawColor('#dedede').setLineWidth(.6).line(L,y-3,R,y-3);
       y += 13;
       write(result.tool,{size:13,weight:'bold'});
+      if (result.status) write('Status: '+result.status,{size:10,weight:'bold'});
       for (const line of (result.lines || []).slice(0,40)) write(line);
-      write(result.note,{size:10,color:muted});
+      if (result.note) write('Verify before ordering: '+result.note,{size:10,color:muted});
       y += 10;
     }
     const photos = job.photos.slice(0,4);

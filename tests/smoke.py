@@ -19,6 +19,7 @@ with sync_playwright() as pw:
     # Test the file handoff contract; the OS share sheet is checked on a phone.
     ctx.add_init_script("""Object.defineProperty(navigator,'canShare',{value:(o)=>o.files?.[0]?.type==='application/pdf'});
         Object.defineProperty(navigator,'share',{value:async(o)=>{document.documentElement.dataset.testSharedPdf=o.files?.[0]?.name||'';}});""")
+    ctx.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async(v)=>{window.copiedHandoff=v;}}});")
     page=ctx.new_page()
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(base)
@@ -75,6 +76,11 @@ with sync_playwright() as pw:
     expect(page.locator('#bt-successTxt')).to_contain_text('Catalog candidate')
     expect(page.locator('#bt-skuBlock .skuValue2')).to_have_text('BT1319')
     expect(page.locator('#bt-warnTxt')).to_contain_text('does not establish mounting-hole setback')
+    expect(page.locator('#bt-resultGrid')).to_contain_text('Crown measured')
+    expect(page.locator('#bt-resultGrid')).to_contain_text('24" × 18"')
+    expect(page.locator('#bt-resultGrid')).to_contain_text('Max screen-to-screen')
+    expect(page.locator('#bt-resultGrid')).to_contain_text('20.00" × 14.00"')
+
     page.get_by_role('button',name='Add to Job Summary').click()
     page.get_by_role('link',name='View summary').click()
     expect(page.locator('#item-count')).to_have_text('2 results')
@@ -87,6 +93,14 @@ with sync_playwright() as pw:
     page.locator('#job-title-input').fill('Test work order')
     page.locator('#job-photo').set_input_files({'name':'test.png','mimeType':'image/png','buffer': __import__('base64').b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO7+HWsAAAAASUVORK5CYII=')})
     expect(page.locator('#job-photos img')).to_have_count(1)
+    page.get_by_role('button',name='Copy order summary').click()
+    expect(page.locator('#job-status')).to_contain_text('Paste into an order')
+    copied=page.evaluate('window.copiedHandoff')
+    for val in ['ORDER HANDOFF','Job reference: Test work order',
+                'Top (ridge/peak): 91 ft | PBSATF30B | 2 packs','Bottom (eave/drip edge): 91 ft | PBSABF30B | 2 packs',
+                'Crown measured (outside edges): 24 × 18 in','Catalog candidate, fit not verified',
+                'Catalog SKU: BT1319 | 1 cap','Verify before ordering:','Photos: 1 in Job Summary']:
+        assert val in copied, (val,copied)
     # Shut off the browser network, then navigate fresh to both calculators.
     ctx.set_offline(True)
     assert page.evaluate('navigator.serviceWorker.controller !== null')
@@ -106,7 +120,7 @@ with sync_playwright() as pw:
     assert output.read_bytes().startswith(b'%PDF-')
     from subprocess import check_output
     pdf_text=check_output(['pdftotext',str(output),'-'],text=True)
-    for val in ['Test work order','HY-GUARD EXCLUSION Pest Blok','PBSABF30B','BT1319','Job photo']:
+    for val in ['Test work order','HY-GUARD EXCLUSION Pest Blok','PBSABF30B','BT1319','Job photo','Verify before ordering:','Catalog candidate, fit not verified']:
         assert val in pdf_text, (val,pdf_text)
     assert len(check_output(['pdfimages','-list',str(output)],text=True).splitlines()) >= 4
     page.locator('#job-title-input').fill('New reference')

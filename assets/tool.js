@@ -9,8 +9,16 @@ if(document.body.dataset.hgTool==='pest'){
       if(!rendered.length||rendered.some(r=>!r.querySelector('.packNum')))throw new Error(isRib?'Choose a profile and enter the rib count first.':'Choose a profile and enter the footage for each selected edge first.');
       const profile=$(p+"-panelGrid")?.querySelector('[data-selected="true"]')?.dataset.panel;
       const profiles={ag:'Agricultural',comm:'Commercial',industrial:'Industrial',ss:'Standing Seam'};
-      const lines=rendered.map((r,i)=>{const tag=r.querySelector('.lineEdgeLabel')?.textContent.trim();const sku=r.querySelector('.lineSku')?.textContent.trim();const qty=r.querySelector('.packNum')?.textContent.trim();const footage=isRib?val('rb-ribCount')+' ribs':val(!$('pb-topWrap').classList.contains('hide')?(i===0?'pb-feetTop':'pb-feetBot'):'pb-feetSingle')+' ft';return tag+': '+footage+' | '+sku+' | '+qty+' pack'+(qty==='1'?'':'s');});
-      return {entry:{tool:(isRib?'Rib Blok':'HY-GUARD EXCLUSION Pest Blok')+' · '+(profiles[profile]||'Panel'),lines},title:val(p+'-jobName')};
+      const split=!isRib&&!$('pb-topWrap').classList.contains('hide');
+      const lines=rendered.map(r=>{
+        const tag=r.querySelector('.lineEdgeLabel').textContent.trim();
+        const sku=r.querySelector('.lineSku').textContent.trim();
+        const qty=r.querySelector('.packNum').textContent.trim();
+        const edge=tag==='TOP'?'Top (ridge/peak)':tag==='BOTTOM'?'Bottom (eave/drip edge)':'All locations';
+        const measured=isRib?val('rb-ribCount')+' ribs':val(split?(tag==='TOP'?'pb-feetTop':'pb-feetBot'):'pb-feetSingle')+' ft';
+        return edge+': '+measured+' | '+sku+' | '+qty+' pack'+(qty==='1'?'':'s');
+      });
+      return {entry:{tool:(isRib?'Rib Blok':'HY-GUARD EXCLUSION Pest Blok')+' · '+(profiles[profile]||'Panel'),status:'Quantity estimate',lines,note:isRib?'Confirm the panel profile and that the rib count covers all intended locations.':'Confirm the panel profile and footage at each listed edge. Use a close-up with a tape measure if the profile is uncertain.'},title:val(p+'-jobName')};
     });
   }
 }else{
@@ -19,10 +27,21 @@ if(document.body.dataset.hgTool==='pest'){
   mount($(p+'-resultGrid'),()=>{
     const name=$(p+'-successTxt')?.textContent.trim()||'Verify fit';
     const sku=state.lastSku||'';
-    const round=Boolean(val('dk-dia'))&&state.shape.startsWith('round');
-    const lines=isBT?['Crown: '+val('bt-crownL')+' × '+val('bt-crownW')+' in','Maximum screen: '+($('bt-screenDisplay')?.textContent.trim()||'Not calculated'),'Tallest flue: '+val('bt-flueH')+' in above crown']:['Flue: '+(round?val('dk-dia')+' in diameter':val('dk-len')+' × '+val('dk-wid')+' in'),'Tile height: '+(val('dk-tileHeight')||'not entered')+' in'];
-    lines.push(name);if(sku)lines.push('Catalog SKU: '+sku+' | 1 cap');else lines.push('No SKU to order');
-    return {entry:{tool:isBT?'Chimney Caps · Big Top':'Chimney Caps · Draft King',lines,note:isBT?'Candidate only. Verify all flues fit inside the screen footprint and confirm the mounting conditions.':'Verify chimney type, fit, and applicable instructions before ordering.'},title:val(isBT?'bt-jobName':'jobName')};
+    const round=state.shape.startsWith('round');
+    const stats=Object.fromEntries(Array.from($(p+'-resultGrid').querySelectorAll('.statCard')).map(card=>[card.querySelector('.statLbl').textContent,card.querySelector('.statVal').textContent]));
+    const lines=isBT?['Crown measured (outside edges): '+val('bt-crownL')+' × '+val('bt-crownW')+' in','Maximum screen: '+($('bt-screenDisplay')?.textContent.trim()||'Not calculated'),'Tallest flue: '+val('bt-flueH')+' in above crown']:['Flue: '+(round?val('dk-dia')+' in diameter':val('dk-len')+' × '+val('dk-wid')+' in'),'Tile height: '+(val('dk-tileHeight')?val('dk-tileHeight')+' in':'not entered')];
+    if(stats.Finish)lines.push('Finish: '+stats.Finish);
+    if(!isBT&&stats.Mesh)lines.push('Mesh: '+stats.Mesh);
+    lines.push(name);
+    if(sku){
+      lines.push('Catalog SKU: '+sku+' | 1 cap');
+      if(!isBT&&stats['Leg kit']==='SSLK required')lines.push('Leg kit: SSLK | 1 kit per cap');
+      if(isBT){
+        const alt=Array.from($('bt-skuBlock').querySelectorAll('.skuLine')).find(row=>row.querySelector('.skuTitle2').textContent.startsWith('Hinged'));
+        if(alt)lines.push('Hinged alternative: '+alt.querySelector('.skuValue2').textContent+' (instead of the standard cap)');
+      }
+    }else lines.push('No orderable SKU from this result.');
+    return {entry:{tool:isBT?'Chimney Caps · Big Top':'Chimney Caps · Draft King',status:sku?'Catalog candidate, fit not verified':'No orderable SKU',lines,note:isBT?'Confirm every flue fits within the screen at the actual mounting position. Verify mounting separately; the screen limit is not a fastener setback.':'Confirm flue dimensions, chimney type, tile height, and any required leg kit before ordering.'},title:val(isBT?'bt-jobName':'jobName')};
   });
  }
 }
