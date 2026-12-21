@@ -472,11 +472,12 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
               <div class="calcTitle">Pack Calculator</div>
               <div class="calcSub">Each pack = 30 strips &nbsp;·&nbsp; Each strip ≈ 3 ft &nbsp;·&nbsp; Always rounds up.</div>
               
+              <label id="pb-sameRow" class="hg-edge-footage" hidden><input id="pb-sameSwitch" type="checkbox" checked> Same footage on both edges</label>
               <div class="feetGrid">
-                <div class="feetField" id="pb-singleWrap"><div class="feetLabel">Total Linear Feet</div><input class="feetInput" id="pb-feetSingle" type="number" min="0" step="1" placeholder="e.g. 160" inputmode="numeric"/><div class="feetHint">Whole feet only</div></div>
+                <div class="feetField" id="pb-singleWrap"><label id="pb-singleLabel" class="feetLabel" for="pb-feetSingle">Linear feet</label><input class="feetInput" id="pb-feetSingle" type="number" min="0" step="1" placeholder="e.g. 160" inputmode="numeric"/><div class="feetHint">Whole feet only</div></div>
                 
-                <div class="feetField hide" id="pb-topWrap"><div class="feetLabel">Top Linear Feet</div><input class="feetInput" id="pb-feetTop" type="number" min="0" step="1" placeholder="e.g. 160" inputmode="numeric"/><div class="feetHint">Ridge / Peak</div></div>
-                <div class="feetField hide" id="pb-botWrap"><div class="feetLabel">Bottom Linear Feet</div><input class="feetInput" id="pb-feetBot" type="number" min="0" step="1" placeholder="e.g. 160" inputmode="numeric"/><div class="feetHint">Eave / Lower Edge</div></div>
+                <div class="feetField hide" id="pb-topWrap"><label class="feetLabel" for="pb-feetTop">Top linear feet</label><input class="feetInput" id="pb-feetTop" type="number" min="0" step="1" placeholder="e.g. 160" inputmode="numeric"/><div class="feetHint">Ridge / Peak</div></div>
+                <div class="feetField hide" id="pb-botWrap"><label class="feetLabel" for="pb-feetBot">Bottom linear feet</label><input class="feetInput" id="pb-feetBot" type="number" min="0" step="1" placeholder="e.g. 160" inputmode="numeric"/><div class="feetHint">Eave / Lower Edge</div></div>
               </div>
               <div class="calcNote hide" id="pb-calcNote"></div>
             </div>
@@ -758,8 +759,9 @@ $('pb-feetTop').addEventListener('input',()=>{if(pb.sameOn){$('pb-feetBot').valu
 $('pb-feetBot').addEventListener('input',()=>{if(pb.sameOn){$('pb-feetTop').value=$('pb-feetSingle').value=$('pb-feetBot').value;}pbRender();});
 
 function pbSetWaste(on){pb.wasteOn=on;const s=$('pb-wasteSwitch');if(s){s.dataset.on=on;s.setAttribute('aria-checked',on);}pbRender();}
+$('pb-sameSwitch').addEventListener('change',e=>pbSetSame(e.target.checked));
 function pbSetSame(on){
-  pb.sameOn=on;const s=$('pb-sameSwitch');if(s){s.dataset.on=on;s.setAttribute('aria-checked',on);}
+  pb.sameOn=on;$('pb-sameSwitch').checked=on;
   const v=$('pb-feetSingle').value||$('pb-feetTop').value||$('pb-feetBot').value;
   if(on){$('pb-feetSingle').value=$('pb-feetTop').value=$('pb-feetBot').value=v;$('pb-topWrap').classList.add('hide');$('pb-botWrap').classList.add('hide');$('pb-singleWrap').classList.remove('hide');}
   else{$('pb-singleWrap').classList.add('hide');$('pb-topWrap').classList.remove('hide');$('pb-botWrap').classList.remove('hide');}
@@ -787,6 +789,8 @@ function pbResult(){
 }
 function pbCalcUI(){
   const sf=$('pb-singleWrap'),tf=$('pb-topWrap'),bf=$('pb-botWrap');
+  $('pb-sameRow').hidden=pb.edge!=='both';
+  $('pb-singleLabel').textContent=pb.edge==='both'?'Linear feet per edge':pb.edge==='top'?'Top linear feet':pb.edge==='bottom'?'Bottom linear feet':'Linear feet';
   if(pb.edge==='both'){
     if(pb.sameOn){sf.classList.remove('hide');tf.classList.add('hide');bf.classList.add('hide');}
     else{sf.classList.add('hide');tf.classList.remove('hide');bf.classList.remove('hide');}

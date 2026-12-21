@@ -253,3 +253,7 @@ html[data-theme=dark] .hg-theme .hg-theme-moon,html:not([data-theme=dark]) .hg-t
   .hg-navrail nav a:nth-child(even){justify-self:end;text-align:end}
   .hg-navrail nav .hg-pest-nav{overflow-wrap:anywhere}
 }
+
+.hg-edge-footage{display:flex;gap:9px;align-items:center;min-height:44px;margin-bottom:4px;color:var(--hg-ink);font-size:14px;font-weight:650;cursor:pointer}
+.hg-edge-footage[hidden]{display:none}
+.hg-edge-footage input{width:18px;height:18px;margin:0;flex:none}
