@@ -1135,7 +1135,7 @@ function runBTSelector(){
     '<b>How we got here:</b> Crown '+crownL+'" \u00d7 '+crownW+'" \u2192 subtract 4" from each overall dimension (2" per side) \u2192 max screen target '+targetL.toFixed(1)+'" \u00d7 '+targetW.toFixed(1)+'". Largest catalog size that fits: '+picked.st[0]+'\u00d7'+picked.st[1]+'. Height: '+flueH+'" + 5" = '+neededH.toFixed(1)+'" minimum \u2192 rounds up to '+chosenH+'" catalog height.';
   warnCard.style.display='';
   document.getElementById('bt-warnTxt').textContent=
-    'Verify fit before ordering. Check that every flue falls inside the screen footprint in the actual mounting position. The 2-inch-per-side screen-sizing rule does not establish mounting-hole setback. Verify the mounting conditions separately.'
+    'Verify fit before ordering. Check that every flue falls inside the screen footprint in the actual mounting position. The 2-inch-per-side rule is for screen sizing only. Verify that the chimney crown is suitable for secure attachment of the cap base.'
     + (risky?' This candidate is noticeably smaller than the maximum screen target.':'');
   if(stdSku)setStickyResult(picked.st[0]+'\u00d7'+picked.st[1]+' Big Top \u00b7 '+chosenH+'"',stdSku);
   else setStickyEmpty('Verify SKU with distributor');

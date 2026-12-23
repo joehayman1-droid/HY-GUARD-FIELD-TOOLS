@@ -41,7 +41,7 @@ if(document.body.dataset.hgTool==='pest'){
         if(alt)lines.push('Hinged alternative: '+alt.querySelector('.skuValue2').textContent+' (instead of the standard cap)');
       }
     }else lines.push('No orderable SKU from this result.');
-    return {entry:{tool:isBT?'Chimney Caps · Big Top':'Chimney Caps · Draft King',status:sku?'Catalog candidate, fit not verified':'No orderable SKU',lines,note:isBT?'Confirm every flue fits within the screen at the actual mounting position. Verify mounting separately; the screen limit is not a fastener setback.':'Confirm flue dimensions, chimney type, tile height, and any required leg kit before ordering.'},title:val(isBT?'bt-jobName':'jobName')};
+    return {entry:{tool:isBT?'Chimney Caps · Big Top':'Chimney Caps · Draft King',status:sku?'Catalog candidate, fit not verified':'No orderable SKU',lines,note:isBT?'Confirm every flue fits within the screen at the actual mounting position. The 2-inch-per-side rule is for screen sizing only. Verify that the chimney crown is suitable for secure attachment of the cap base.':'Confirm flue dimensions, chimney type, tile height, and any required leg kit before ordering.'},title:val(isBT?'bt-jobName':'jobName')};
   });
  }
 }
