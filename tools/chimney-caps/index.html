@@ -587,7 +587,7 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
   </div>
 
   <div class="wizScreen" id="screen-dk3">
-    <div id="dk-successBanner" class="successBanner"><div class="successIcon" id="dk-successIcon">&#10003;</div><div class="successTxt" id="dk-successTxt">Match found</div></div>
+    <div id="dk-successBanner" class="successBanner"><div class="successIcon" id="dk-successIcon">✓</div><div class="successTxt" id="dk-successTxt">Match found</div></div>
     <div class="skuBlock" id="dk-skuBlock" style="margin-bottom:14px;"></div>
     <div class="resultGrid" id="dk-resultGrid"></div>
     <div id="dk-trainingCard" class="trainingCard" style="display:none;"><div style="font-size:15px;flex-shrink:0;">&#128208;</div><div class="trainingTxt" id="dk-trainingTxt"></div></div>
@@ -707,7 +707,7 @@ body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--text);b
   </div>
 
   <div class="wizScreen" id="screen-bt4">
-    <div id="bt-successBanner" class="successBanner"><div class="successIcon" id="bt-successIcon">&#10003;</div><div class="successTxt" id="bt-successTxt">Match found</div></div>
+    <div id="bt-successBanner" class="successBanner"><div class="successIcon" id="bt-successIcon">✓</div><div class="successTxt" id="bt-successTxt">Match found</div></div>
     <div class="skuBlock" id="bt-skuBlock" style="margin-bottom:14px;"></div>
     <div class="resultGrid" id="bt-resultGrid"></div>
     <div id="bt-trainingCard" class="trainingCard" style="display:none;"><div style="font-size:15px;flex-shrink:0;">&#128208;</div><div class="trainingTxt" id="bt-trainingTxt"></div></div>
@@ -989,13 +989,13 @@ function copySku(){
   navigator.clipboard.writeText(state.lastSku).then(()=>{
     const btn=document.getElementById('copySkuBtn');
     const orig=btn.textContent;
-    btn.textContent='Copied &#10003;';
+    btn.textContent='Copied ✓';
     setTimeout(()=>btn.textContent=orig,1500);
   });
 }
 
 function makeSkuLine(title,sku){
-  return `<div class="skuLine"><div class="skuLeft"><div class="skuTitle2">${title}</div><div class="skuValue2">${sku}</div></div><button class="skuCopy" onclick="navigator.clipboard.writeText('${sku}').then(()=>{this.textContent='Copied &#10003;';setTimeout(()=>this.textContent='Copy',1500)})">Copy</button></div>`;
+  return `<div class="skuLine"><div class="skuLeft"><div class="skuTitle2">${title}</div><div class="skuValue2">${sku}</div></div><button class="skuCopy" onclick="navigator.clipboard.writeText('${sku}').then(()=>{this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy',1500)})">Copy</button></div>`;
 }
 function makeStatCard(lbl,val,cls){
   return `<div class="statCard"><div class="statLbl">${lbl}</div><div class="statVal ${cls||''}">${val}</div></div>`;
@@ -1036,7 +1036,7 @@ function runDKSelector(){
   const tileH=toNum(document.getElementById('dk-tileHeight').value);
   const needsLeg=tileH!=null&&tileH<2;
   banner.className='successBanner';
-  icon.className='successIcon';icon.textContent='&#10003;';
+  icon.className='successIcon';icon.textContent='✓';
   txt.className='successTxt';
   txt.textContent=sku
     ?('Catalog candidate -- '+best.cap+' cap for the entered '+(isRound?L+'" dia':L+'" \u00d7 '+W+'"')+' flue')
@@ -1114,7 +1114,7 @@ function runBTSelector(){
   const dL=+(tL-rL).toFixed(2),dW=+(tW-rW).toFixed(2);
   const risky=(dL>=4)||(dW>=4);
   banner.className='successBanner';
-  icon.className='successIcon';icon.textContent='&#10003;';
+  icon.className='successIcon';icon.textContent='✓';
   txt.className='successTxt';
   txt.textContent='Catalog candidate -- '+picked.st[0]+'\u00d7'+picked.st[1]+' cap, '+chosenH+'" height';
   let skuHtml=stdSku?makeSkuLine(btFinishLbl(finish)+' -- Standard SKU',stdSku)
